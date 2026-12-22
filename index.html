@@ -14,6 +14,51 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 </head>
+    <button type="button" id="owner-login">
+  Owner Login
+</button>
+
+<p id="login-result"></p>
+
+<script type="module">
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAWjbKKvO3vrGBh7lDbtv48zmKH47OfiOQ",
+  authDomain: "domagojmikek-portfolio.firebaseapp.com",
+  databaseURL: "https://domagojmikek-portfolio-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "domagojmikek-portfolio",
+  storageBucket: "domagojmikek-portfolio.firebasestorage.app",
+  messagingSenderId: "227337932727",
+  appId: "1:227337932727:web:f02515d727a0ff3edde232"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+document.getElementById("owner-login")
+  .addEventListener("click", async () => {
+    try {
+      const result = await signInWithPopup(
+        auth,
+        new GoogleAuthProvider()
+      );
+
+      document.getElementById("login-result")
+        .textContent = "Login successful!";
+    } catch (error) {
+      document.getElementById("login-result")
+        .textContent = "Login failed: " + error.code;
+    }
+  });
+</script>
 <body>
     <!-- Navbar -->
      <nav>
