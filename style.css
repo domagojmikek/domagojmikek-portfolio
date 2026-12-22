@@ -319,3 +319,36 @@ font-size: 18px;
         padding: 0 20px;
     }
 }
+/* ONLINE / OFFLINE STATUS */
+
+.profile-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.status-indicator {
+    position: absolute;
+    bottom: 12%;
+    right: 12%;
+
+    width: 22px;
+    height: 22px;
+
+    border: 3px solid white;
+    border-radius: 50%;
+
+    opacity: 0;
+    transition: opacity 0.3s, background-color 0.3s;
+}
+
+.profile-wrapper:hover .status-indicator {
+    opacity: 1;
+}
+
+.status-indicator.online {
+    background-color: #22c55e;
+}
+
+.status-indicator.offline {
+    background-color: #ef4444;
+}
