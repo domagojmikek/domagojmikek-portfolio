@@ -300,7 +300,10 @@ if (params.get("owner") === "1") {
 }
 
 // Pamcenje prijave u pregledniku
-await setPersistence(auth, browserLocalPersistence);
+setPersistence(auth, browserLocalPersistence)
+    .catch((error) => {
+        console.error("Persistence error:", error);
+    });
 
 // Automatsko prepoznavanje vlasnika
 onAuthStateChanged(auth, (user) => {
