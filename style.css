@@ -352,3 +352,12 @@ font-size: 18px;
 .status-indicator.offline {
     background-color: #ef4444;
 }
+/* PRIVREMENI TEST KR UZICA */
+
+.status-indicator {
+    opacity: 1 !important;
+    background-color: red !important;
+    width: 30px !important;
+    height: 30px !important;
+    z-index: 9999 !important;
+}
