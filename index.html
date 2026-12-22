@@ -221,92 +221,149 @@
         </section>
 
      </main>
-    <button type="button" id="owner-login">
+    <button type="button" id="owner-login" hidden>
   Owner Login
 </button>
 
 <p id="login-result"></p>
 
 <script type="module">
+
 import { initializeApp } from
-  "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    onAuthStateChanged,
+    setPersistence,
+    browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
 import {
-  getDatabase,
-  ref,
-  onValue,
-  onDisconnect,
-  set
+    getDatabase,
+    ref,
+    onValue,
+    onDisconnect,
+    set
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+
 const firebaseConfig = {
-  apiKey: "AIzaSyAWjbKKvO3vrGBh7lDbtv48zmKH47OfiOQ",
-  authDomain: "domagojmikek-portfolio.firebaseapp.com",
-  databaseURL: "https://domagojmikek-portfolio-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "domagojmikek-portfolio",
-  storageBucket: "domagojmikek-portfolio.firebasestorage.app",
-  messagingSenderId: "227337932727",
-  appId: "1:227337932727:web:f02515d727a0ff3edde232"
+    apiKey: "AIzaSyAWjbKKvO3vrGBh7lDbtv48zmKH47OfiOQ",
+    authDomain: "domagojmikek-portfolio.firebaseapp.com",
+    databaseURL: "https://domagojmikek-portfolio-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "domagojmikek-portfolio",
+    storageBucket: "domagojmikek-portfolio.firebasestorage.app",
+    messagingSenderId: "227337932727",
+    appId: "1:227337932727:web:f02515d727a0ff3edde232"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-    // Firebase Realtime Database
 const db = getDatabase(app);
 
-// Lokacija tvog statusa u bazi
+const OWNER_UID = "cz6Y7aqjaxcKEJZDYreRdENO1Qn2";
+
 const statusRef = ref(db, "presence/domagoj");
+const connectedRef = ref(db, ".info/connected");
 
-// Kruzic na profilnoj fotografiji
-const statusIndicator = document.getElementById("online-status");
+const statusIndicator =
+    document.getElementById("online-status");
 
-// Automatsko pracenje statusa
+const loginButton =
+    document.getElementById("owner-login");
+
+const loginResult =
+    document.getElementById("login-result");
+
+// Prikaz online/offline statusa
 onValue(statusRef, (snapshot) => {
 
-    const isOnline = snapshot.val() === true;
+    const online = snapshot.val() === true;
 
-    if (isOnline) {
-        statusIndicator.classList.add("online");
-        statusIndicator.classList.remove("offline");
-        statusIndicator.title = "Online";
-    } else {
-        statusIndicator.classList.add("offline");
-        statusIndicator.classList.remove("online");
-        statusIndicator.title = "Offline";
+    statusIndicator.classList.toggle("online", online);
+    statusIndicator.classList.toggle("offline", !online);
+
+    const text = online ? "Online" : "Offline";
+
+    statusIndicator.title = text;
+    statusIndicator.setAttribute("aria-label", text);
+
+});
+
+// Prikaz prijave samo preko posebne poveznice
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("owner") === "1") {
+    loginButton.hidden = false;
+}
+
+// Pamcenje prijave u pregledniku
+await setPersistence(auth, browserLocalPersistence);
+
+// Automatsko prepoznavanje vlasnika
+onAuthStateChanged(auth, (user) => {
+
+    if (!user || user.uid !== OWNER_UID) {
+        return;
+    }
+
+    loginButton.hidden = true;
+
+    // Pracenje veze s Firebaseom
+    onValue(connectedRef, async (snapshot) => {
+
+        if (snapshot.val() !== true) {
+            return;
+        }
+
+        try {
+            // Offline kada se veza prekine
+            await onDisconnect(statusRef).set(false);
+
+            // Online kada je veza aktivna
+            await set(statusRef, true);
+
+        } catch (error) {
+            console.error("Presence error:", error);
+        }
+
+    });
+
+});
+
+// Google prijava
+loginButton.addEventListener("click", async () => {
+
+    try {
+
+        const result = await signInWithPopup(
+            auth,
+            new GoogleAuthProvider()
+        );
+
+        if (result.user.uid === OWNER_UID) {
+
+            loginResult.textContent = "Login successful!";
+
+        } else {
+
+            loginResult.textContent =
+                "This account is not authorized.";
+
+        }
+
+    } catch (error) {
+
+        loginResult.textContent =
+            "Login failed: " + error.code;
+
     }
 
 });
 
-document.getElementById("owner-login")
-  .addEventListener("click", async () => {
-    try {
-      const result = await signInWithPopup(
-        auth,
-        new GoogleAuthProvider()
-      );
-// Samo Domagoj moze promijeniti status
-if (result.user.uid === "cz6Y7aqjaxcKEJZDYreRdENO1Qn2") {
-
-    // Kada se veza prekine, postavi Offline
-    await onDisconnect(statusRef).set(false);
-
-    // Kada se prijavis, postavi Online
-    await set(statusRef, true);
-
-}
-      document.getElementById("login-result")
-        .textContent = "Login successful!";
-    } catch (error) {
-      document.getElementById("login-result")
-        .textContent = "Login failed: " + error.code;
-    }
-  });
 </script>
-
 
 
 
