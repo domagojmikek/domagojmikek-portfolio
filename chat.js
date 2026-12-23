@@ -88,6 +88,8 @@ async function loginVisitor() {
 }
 // Firebase baza
 const db = getDatabase(mainApp);
+    // Zasebna veza s bazom za anonimne posjetitelje
+const visitorDb = getDatabase(visitorApp);
 // Provjera je li Domagoj online
 const presenceRef = ref(db, "presence/domagoj");
 
