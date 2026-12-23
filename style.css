@@ -402,3 +402,14 @@ nav {
         font-size: 24px;
     }
 }
+.language-switcher button img {
+    width: 32px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+}
+
+.language-switcher button:hover img {
+    filter: brightness(1.1);
+}
