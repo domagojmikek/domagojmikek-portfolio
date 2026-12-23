@@ -1,4 +1,24 @@
 // DOMAGOJ PORTFOLIO - LIVE CHAT
+// Firebase moduli za live chat
+import { initializeApp, getApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInAnonymously,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    getDatabase,
+    ref,
+    push,
+    set,
+    onValue,
+    remove,
+    onDisconnect,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -9,7 +29,42 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log("Chat button not found");
         return;
     }
+const firebaseConfig = {
+    apiKey: "AIzaSyAWjbKKvO3vrGBh7lDbtv48zmKH47OfiOQ",
+    authDomain: "domagojmikek-portfolio.firebaseapp.com",
+    databaseURL: "https://domagojmikek-portfolio-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "domagojmikek-portfolio",
+    storageBucket: "domagojmikek-portfolio.firebasestorage.app",
+    messagingSenderId: "227337932727",
+    appId: "1:227337932727:web:f02515d727a0ff3edde232"
+};
 
+const OWNER_UID = "cz6Y7aqjaxcKEJZDYreRdENO1Qn2";
+// Postojeca Firebase aplikacija
+const mainApp = getApp();
+
+// Postojeca vlasnicka prijava
+const ownerAuth = getAuth(mainApp);
+
+// Zasebna Firebase aplikacija za posjetitelje
+const visitorApp = initializeApp(
+    firebaseConfig,
+    "visitor-chat"
+);
+
+// Anonimna prijava posjetitelja
+const visitorAuth = getAuth(visitorApp);
+
+// Firebase baza
+const db = getDatabase(mainApp);
+// Provjera je li Domagoj online
+const presenceRef = ref(db, "presence/domagoj");
+
+let domagojOnline = false;
+
+onValue(presenceRef, (snapshot) => {
+    domagojOnline = snapshot.val() === true;
+});    
     // Izrada prozora za razgovor
     const chatWindow = document.createElement("div");
 
@@ -45,17 +100,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.body.appendChild(chatWindow);
 
-    // Otvaranje chata
-    chatButton.addEventListener("click", (event) => {
+// Otvaranje chata ovisno o online statusu
+chatButton.addEventListener("click", (event) => {
 
-        event.preventDefault();
+    event.preventDefault();
 
+    if (domagojOnline) {
+
+        // Domagoj je online - otvori chat
         chatWindow.hidden = false;
 
         document.getElementById("chat-input").focus();
 
-    });
+    } else {
 
+        // Domagoj je offline - otvori kontaktni obrazac
+        chatWindow.hidden = true;
+
+        document.getElementById("contact")
+            ?.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        document.getElementById("message")?.focus({
+            preventScroll: true
+        });
+
+    }
+
+});
     // Zatvaranje chata
     document.getElementById("close-chat")
         .addEventListener("click", () => {
