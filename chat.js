@@ -45,7 +45,18 @@ const mainApp = window.portfolioFirebase.app;
 
 // Postojeca vlasnicka prijava
 const ownerAuth = getAuth(mainApp);
+// Prepoznavanje vlasnika stranice
+let isOwner = false;
 
+onAuthStateChanged(ownerAuth, (user) => {
+    isOwner = user !== null && user.uid === OWNER_UID;
+
+    console.log(
+        isOwner
+            ? "Owner connected"
+            : "Visitor connected"
+    );
+});
 // Zasebna Firebase aplikacija za posjetitelje
 const visitorApp = initializeApp(
     firebaseConfig,
