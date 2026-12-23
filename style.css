@@ -416,3 +416,14 @@ nav {
 .language-switcher button:hover img {
     filter: brightness(1.1);
 }
+/* HOVER ANIMACIJA NAVIGACIJE */
+
+nav .right a {
+    display: inline-block;
+    transition: transform 0.2s ease;
+    transform-origin: center;
+}
+
+nav .right a:hover {
+    transform: scale(1.2) !important;
+}
