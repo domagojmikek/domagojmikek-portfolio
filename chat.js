@@ -41,7 +41,7 @@ const firebaseConfig = {
 
 const OWNER_UID = "cz6Y7aqjaxcKEJZDYreRdENO1Qn2";
 // Postojeca Firebase aplikacija
-const mainApp = getApp();
+const mainApp = window.portfolioFirebase.app;
 
 // Postojeca vlasnicka prijava
 const ownerAuth = getAuth(mainApp);
