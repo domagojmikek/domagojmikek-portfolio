@@ -352,3 +352,53 @@ font-size: 18px;
 .status-indicator.offline {
     background-color: #ef4444;
 }
+/* ODABIR JEZIKA */
+
+nav {
+    position: relative;
+}
+
+.language-switcher {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.language-switcher button {
+    font-size: 28px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    transition: transform 0.2s;
+}
+
+.language-switcher button:hover {
+    transform: scale(1.2);
+}
+
+.language-switcher button.active {
+    background-color: #dce5ff;
+    box-shadow: 0 0 0 2px #4a76ee;
+}
+
+@media (max-width: 670px) {
+    nav {
+        height: 110px;
+        align-items: flex-start;
+        padding-top: 15px;
+    }
+
+    .language-switcher {
+        top: 65px;
+    }
+
+    .language-switcher button {
+        font-size: 24px;
+    }
+}
