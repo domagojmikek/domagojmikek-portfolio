@@ -324,7 +324,12 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
-
+// Povezivanje postojece Firebase prijave s live chatom
+window.portfolioFirebase = {
+    app: app,
+    auth: auth,
+    db: db
+};
 const OWNER_UID = "cz6Y7aqjaxcKEJZDYreRdENO1Qn2";
 
 const statusRef = ref(db, "presence/domagoj");
