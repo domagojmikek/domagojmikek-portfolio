@@ -65,7 +65,27 @@ const visitorApp = initializeApp(
 
 // Anonimna prijava posjetitelja
 const visitorAuth = getAuth(visitorApp);
+// Anonimna prijava posjetitelja
+async function loginVisitor() {
 
+    if (isOwner) {
+        return null;
+    }
+
+    try {
+        if (visitorAuth.currentUser) {
+            return visitorAuth.currentUser;
+        }
+
+        const result = await signInAnonymously(visitorAuth);
+
+        return result.user;
+
+    } catch (error) {
+        console.error("Visitor login failed:", error);
+        return null;
+    }
+}
 // Firebase baza
 const db = getDatabase(mainApp);
 // Provjera je li Domagoj online
