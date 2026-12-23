@@ -60,6 +60,9 @@ nav .right a:hover {
 nav .right a {
     color: var(--text-color);
     margin: 0 10px;
+
+    display: inline-block;
+    transition: transform 0.2s ease;
 }
 
 nav .right a:last-child {
