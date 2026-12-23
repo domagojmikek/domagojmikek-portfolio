@@ -170,16 +170,101 @@ chatButton.addEventListener("click", (event) => {
             chatWindow.hidden = true;
 
         });
+// Prikaz poruka u stvarnom vremenu
+let unsubscribeMessages = null;
 
-    // Slanje ćemo povezati s Firebaseom
-    // tek nakon postavljanja sigurnosnih pravila.
-    document.getElementById("chat-form")
-        .addEventListener("submit", (event) => {
+function listenToMessages(user) {
 
-            event.preventDefault();
+    if (unsubscribeMessages) {
+        unsubscribeMessages();
+    }
 
-            alert("Chat is being configured.");
+    const messagesRef = ref(
+        visitorDb,
+        "chats/" + user.uid + "/messages"
+    );
+
+    unsubscribeMessages = onValue(messagesRef, (snapshot) => {
+
+        const messagesContainer =
+            document.getElementById("chat-messages");
+
+        messagesContainer.innerHTML = "";
+
+        snapshot.forEach((child) => {
+
+            const message = child.val();
+
+            const messageElement =
+                document.createElement("p");
+
+            messageElement.textContent = message.text;
+
+            messageElement.className =
+                message.sender === user.uid
+                    ? "my-message"
+                    : "other-message";
+
+            messagesContainer.appendChild(messageElement);
 
         });
+
+        messagesContainer.scrollTop =
+            messagesContainer.scrollHeight;
+
+    });
+
+}
+// Slanje poruka u Firebase
+document.getElementById("chat-form")
+    .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const input = document.getElementById("chat-input");
+        const message = input.value.trim();
+
+        if (!message || message.length > 500) return;
+
+        if (!domagojOnline) {
+            alert("Domagoj is currently offline.");
+            return;
+        }
+
+        try {
+            // Vlasnik ne koristi anonimni chat
+if (isOwner) {
+    alert("Owner chat interface will be available soon.");
+    return;
+}
+            const user = await loginVisitor();
+
+            if (!user) {
+                alert("Unable to connect to chat.");
+                return;
+            }
+// Pokreni prikaz poruka za ovog posjetitelja
+listenToMessages(user);
+            const messagesRef = ref(
+                visitorDb,
+                "chats/" + user.uid + "/messages"
+            );
+
+            const newMessageRef = push(messagesRef);
+
+            await set(newMessageRef, {
+                text: message,
+                sender: user.uid,
+                timestamp: serverTimestamp()
+            });
+
+            input.value = "";
+
+        } catch (error) {
+            console.error("Message error:", error);
+            alert("Message could not be sent.");
+        }
+
+    });
 
 });
