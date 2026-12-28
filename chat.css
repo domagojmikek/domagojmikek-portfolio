@@ -108,3 +108,86 @@
         height: min(450px, 80vh);
     }
 }
+/* LIVE CHAT - DODATNE FUNKCIONALNOSTI */
+
+/* Sakrivanje elemenata */
+#live-chat[hidden],
+#live-chat [hidden] {
+    display: none !important;
+}
+
+/* Poruke */
+#chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+#chat-messages p {
+    max-width: 90%;
+    padding: 8px 12px;
+    margin: 8px 0;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Poruke vlasnika */
+#chat-messages .owner-message {
+    background: #dce5ff;
+    margin-left: auto;
+}
+
+/* Poruke posjetitelja */
+#chat-messages .visitor-message {
+    background: #e8e8e8;
+    margin-right: auto;
+}
+
+/* Popis razgovora */
+#chat-owner-list {
+    padding: 12px;
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+#chat-conversations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+#chat-conversations button {
+    background: #e8edfc;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* Gumb za završetak razgovora */
+#chat-end {
+    margin: 8px 12px;
+    padding: 10px;
+    background: #a52222;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Povratak na popis razgovora */
+#chat-back {
+    margin-top: 8px;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Poruke o statusu */
+#chat-status {
+    padding: 0 12px;
+    color: #8a251c;
+    font-size: 13px;
+}
