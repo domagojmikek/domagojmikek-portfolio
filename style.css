@@ -559,3 +559,9 @@ nav .right a:hover {
         font-size: 24px;
     }
 }
+/* Razmak između ikonice i teksta */
+.popup-message {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
