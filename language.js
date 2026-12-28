@@ -52,13 +52,10 @@ const translations = {
         Nadam se da ću u budućnosti ponovno imati motocikl
         i nastaviti istraživati nove ceste i mjesta.`,
 
-        contactText: `Strastveno me zanimaju programiranje i razvoj
-        web-stranica te uvijek želim učiti i usavršavati svoje
-        vještine. Ako imate iskustva u programiranju i želite
-        podijeliti znanje ili predstavljate tvrtku koja traži
-        motiviranog developera, slobodno mi se javite!
-        Otvoren sam za suradnju, mentorstvo i poslovne prilike
-        u IT industriji. Povežimo se i napredujmo zajedno!`,
+        contactText: `Strastveno me zanimaju planinarenje, boravak u prirodi i otkrivanje novih staza. 
+        Također sam veliki ljubitelj tenisica, posebno adidas modela, kolekcionarstva rijetkih modela i sneaker kulture.
+        Volim upoznavati ljude sličnih interesa, razmjenjivati iskustva i preporuke. 
+        Ako dijelimo neke od ovih strasti, slobodno mi se javite. Uvijek sam za dobro druženje i razmjenu mišljenja!`,
 
         name: "Ime i prezime",
         email: "E-mail",
@@ -118,14 +115,10 @@ const translations = {
         I hope to own another motorcycle in the future and
         continue exploring new roads and places.`,
 
-        contactText: `I am passionate about programming and web
-        development and always eager to learn and improve my skills.
-        If you are experienced in programming and willing to share
-        knowledge, or if you represent a company looking for a
-        motivated developer, feel free to reach out!
-        I am open to collaboration, mentorship, and job
-        opportunities in the tech industry.
-        Let's connect and grow together!`,
+        contactText: `I'm passionate about hiking, exploring nature, and discovering new trails. 
+        I'm also a big sneaker enthusiast, particularly interested in adidas sneakers, collecting rare models, and sneaker culture. 
+        I enjoy connecting with like-minded people, sharing experiences, and exchanging recommendations.
+        If we share any of these passions, feel free to reach out. Always happy to connect and exchange ideas!`,
 
         name: "Name",
         email: "Email",
