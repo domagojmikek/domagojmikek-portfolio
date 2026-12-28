@@ -136,18 +136,18 @@ nav .right a span {
 }
 
 .skills-section h2 {
-    text-align: center;
+    text-align: left;
     font-size: 35px;
 }
 
 .skills-section .text {
-    text-align: center;
+    text-align: left;
     margin-bottom: 20px;
 }
 
 .skills-section .cells {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
 }
 
