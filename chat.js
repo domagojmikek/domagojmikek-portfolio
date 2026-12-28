@@ -1,270 +1,204 @@
-// DOMAGOJ PORTFOLIO - LIVE CHAT
-// Firebase moduli za live chat
-import { initializeApp, getApp } from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+// Domagoj portfolio - live chat (Firebase SDK 11.10.0)
+import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import { getDatabase, ref, onValue, push, set, remove, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js';
 
-import {
-    getAuth,
-    signInAnonymously,
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+const OWNER_UID = 'cz6Y7aqjaxcKEJZDYreRdENO1Qn2';
 
-import {
-    getDatabase,
-    ref,
-    push,
-    set,
-    onValue,
-    remove,
-    onDisconnect,
-    serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const chatButton =
-        document.querySelector(".popup-message");
-
-    if (!chatButton) {
-        console.log("Chat button not found");
-        return;
-    }
-const firebaseConfig = {
-    apiKey: "AIzaSyAWjbKKvO3vrGBh7lDbtv48zmKH47OfiOQ",
-    authDomain: "domagojmikek-portfolio.firebaseapp.com",
-    databaseURL: "https://domagojmikek-portfolio-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "domagojmikek-portfolio",
-    storageBucket: "domagojmikek-portfolio.firebasestorage.app",
-    messagingSenderId: "227337932727",
-    appId: "1:227337932727:web:f02515d727a0ff3edde232"
+const config = {
+  apiKey: 'AIzaSyAWjbKKvO3vrGBh7lDbtv48zmKH47OfiOQ',
+  authDomain: 'domagojmikek-portfolio.firebaseapp.com',
+  databaseURL: 'https://domagojmikek-portfolio-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'domagojmikek-portfolio',
+  storageBucket: 'domagojmikek-portfolio.firebasestorage.app',
+  messagingSenderId: '227337932727',
+  appId: '1:227337932727:web:f02515d727a0ff3edde232'
 };
 
-const OWNER_UID = "cz6Y7aqjaxcKEJZDYreRdENO1Qn2";
-// Postojeca Firebase aplikacija
-const mainApp = window.portfolioFirebase.app;
+const ownerApp = window.portfolioFirebase?.app;
 
-// Postojeca vlasnicka prijava
-const ownerAuth = getAuth(mainApp);
-// Prepoznavanje vlasnika stranice
-let isOwner = false;
-
-onAuthStateChanged(ownerAuth, (user) => {
-    isOwner = user !== null && user.uid === OWNER_UID;
-
-    console.log(
-        isOwner
-            ? "Owner connected"
-            : "Visitor connected"
-    );
-});
-// Zasebna Firebase aplikacija za posjetitelje
-const visitorApp = initializeApp(
-    firebaseConfig,
-    "visitor-chat"
-);
-
-// Anonimna prijava posjetitelja
-const visitorAuth = getAuth(visitorApp);
-// Anonimna prijava posjetitelja
-async function loginVisitor() {
-
-    if (isOwner) {
-        return null;
-    }
-
-    try {
-        if (visitorAuth.currentUser) {
-            return visitorAuth.currentUser;
-        }
-
-        const result = await signInAnonymously(visitorAuth);
-
-        return result.user;
-
-    } catch (error) {
-        console.error("Visitor login failed:", error);
-        return null;
-    }
+if (!ownerApp) {
+  console.error('Portfolio Firebase is not initialized. Check the module in index.html.');
+} else {
+  startChat();
 }
-// Firebase baza
-const db = getDatabase(mainApp);
-    // Zasebna veza s bazom za anonimne posjetitelje
-const visitorDb = getDatabase(visitorApp);
-// Provjera je li Domagoj online
-const presenceRef = ref(db, "presence/domagoj");
 
-let domagojOnline = false;
+function startChat() {
+  const ownerAuth = window.portfolioFirebase.auth;
+  const ownerDb = window.portfolioFirebase.db;
 
-onValue(presenceRef, (snapshot) => {
-    domagojOnline = snapshot.val() === true;
-});    
-    // Izrada prozora za razgovor
-    const chatWindow = document.createElement("div");
+  const visitorApp = getApps().find(a => a.name === 'visitor-chat')
+    || initializeApp(config, 'visitor-chat');
 
-    chatWindow.id = "live-chat";
+  const visitorAuth = getAuth(visitorApp);
+  const visitorDb = getDatabase(visitorApp);
 
-    chatWindow.innerHTML = `
-        <div class="chat-header">
-            <strong>Chat with Domagoj</strong>
-            <button type="button" id="close-chat"
-                    aria-label="Close chat">✕</button>
-        </div>
+  const launch = document.querySelector('.popup-message');
+  if (!launch) return;
 
-        <div id="chat-messages">
-            <p>Welcome! How can I help you?</p>
-        </div>
+  const root = document.createElement('div');
+  root.id = 'live-chat';
+  root.hidden = true;
 
-        <form id="chat-form">
-            <input
-                type="text"
-                id="chat-input"
-                placeholder="Write a message..."
-                maxlength="500"
-                required
-            >
+  root.innerHTML = `
+    <div class="chat-header">
+      <strong id="chat-title">Chat with Domagoj</strong>
+      <button type="button" id="close-chat" aria-label="Close chat">✕</button>
+    </div>
 
-            <button type="submit">
-                Send
-            </button>
-        </form>
-    `;
+    <div id="chat-status" role="status" aria-live="polite"></div>
 
-    chatWindow.hidden = true;
+    <div id="chat-owner-list" hidden>
+      <h4>Active conversations</h4>
+      <div id="chat-conversations"></div>
+      <button type="button" id="chat-back" hidden>Back to conversations</button>
+    </div>
 
-    document.body.appendChild(chatWindow);
+    <div id="chat-messages" aria-live="polite"></div>
 
-// Otvaranje chata ovisno o online statusu
-chatButton.addEventListener("click", (event) => {
+    <form id="chat-form">
+      <input
+        id="chat-input"
+        type="text"
+        maxlength="500"
+        required
+        placeholder="Write a message..."
+        aria-label="Message"
+      >
+      <button type="submit">Send</button>
+    </form>
 
-    event.preventDefault();
+    <button type="button" id="chat-end" hidden>
+      End Chat (delete messages)
+    </button>
+  `;
 
-    if (domagojOnline) {
+  document.body.append(root);
 
-        // Domagoj je online - otvori chat
-        chatWindow.hidden = false;
+  const el = id => root.querySelector('#' + id);
 
-        document.getElementById("chat-input").focus();
+  const status = el('chat-status');
+  const messages = el('chat-messages');
+  const form = el('chat-form');
+  const input = el('chat-input');
+  const ownerList = el('chat-owner-list');
+  const conversations = el('chat-conversations');
+  const end = el('chat-end');
+  const back = el('chat-back');
 
-    } else {
+  let online = false;
+  let owner = false;
+  let authReady = false;
+  let activeId = null;
 
-        // Domagoj je offline - otvori kontaktni obrazac
-        chatWindow.hidden = true;
+  let stopMessages = null;
+  let stopList = null;
+  let busy = false;
 
-        document.getElementById("contact")
-            ?.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
+  const setStatus = text => {
+    status.textContent = text;
+  };
 
-        document.getElementById("message")?.focus({
-            preventScroll: true
-        });
+  const stopChatMessages = () => {
+    if (stopMessages) stopMessages();
+    stopMessages = null;
+  };
 
-    }
+  const renderMessages = snapshot => {
+    messages.replaceChildren();
 
-});
-    // Zatvaranje chata
-    document.getElementById("close-chat")
-        .addEventListener("click", () => {
+    const rows = [];
 
-            chatWindow.hidden = true;
+    snapshot.forEach(child => {
+      const m = child.val();
 
-        });
-// Prikaz poruka u stvarnom vremenu
-let unsubscribeMessages = null;
-
-function listenToMessages(user) {
-
-    if (unsubscribeMessages) {
-        unsubscribeMessages();
-    }
-
-    const messagesRef = ref(
-        visitorDb,
-        "chats/" + user.uid + "/messages"
-    );
-
-    unsubscribeMessages = onValue(messagesRef, (snapshot) => {
-
-        const messagesContainer =
-            document.getElementById("chat-messages");
-
-        messagesContainer.innerHTML = "";
-
-        snapshot.forEach((child) => {
-
-            const message = child.val();
-
-            const messageElement =
-                document.createElement("p");
-
-            messageElement.textContent = message.text;
-
-            messageElement.className =
-                message.sender === user.uid
-                    ? "my-message"
-                    : "other-message";
-
-            messagesContainer.appendChild(messageElement);
-
-        });
-
-        messagesContainer.scrollTop =
-            messagesContainer.scrollHeight;
-
+      if (m && typeof m.text === 'string') {
+        rows.push(m);
+      }
     });
 
-}
-// Slanje poruka u Firebase
-document.getElementById("chat-form")
-    .addEventListener("submit", async (event) => {
+    rows.sort((a, b) =>
+      (a.timestamp || 0) - (b.timestamp || 0)
+    );
 
-        event.preventDefault();
+    rows.forEach(m => {
+      const item = document.createElement('p');
 
-        const input = document.getElementById("chat-input");
-        const message = input.value.trim();
+      item.className = m.sender === OWNER_UID
+        ? 'owner-message'
+        : 'visitor-message';
 
-        if (!message || message.length > 500) return;
+      // Siguran prikaz poruka bez HTML interpretacije
+      item.textContent = m.text;
 
-        if (!domagojOnline) {
-            alert("Domagoj is currently offline.");
-            return;
-        }
-
-        try {
-            // Vlasnik ne koristi anonimni chat
-if (isOwner) {
-    alert("Owner chat interface will be available soon.");
-    return;
-}
-            const user = await loginVisitor();
-
-            if (!user) {
-                alert("Unable to connect to chat.");
-                return;
-            }
-// Pokreni prikaz poruka za ovog posjetitelja
-listenToMessages(user);
-            const messagesRef = ref(
-                visitorDb,
-                "chats/" + user.uid + "/messages"
-            );
-
-            const newMessageRef = push(messagesRef);
-
-            await set(newMessageRef, {
-                text: message,
-                sender: user.uid,
-                timestamp: serverTimestamp()
-            });
-
-            input.value = "";
-
-        } catch (error) {
-            console.error("Message error:", error);
-            alert("Message could not be sent.");
-        }
-
+      messages.append(item);
     });
 
-});
+    messages.scrollTop = messages.scrollHeight;
+  };
+
+  function selectConversation(uid) {
+    activeId = uid;
+
+    stopChatMessages();
+    messages.replaceChildren();
+
+    stopMessages = onValue(
+      ref(
+        owner ? ownerDb : visitorDb,
+        `chats/${uid}/messages`
+      ),
+
+      snap => {
+        if (!snap.exists() && owner) {
+          setStatus('Conversation ended or empty.');
+        }
+
+        renderMessages(snap);
+      },
+
+      err => {
+        setStatus('Cannot read messages: ' + err.code);
+      }
+    );
+
+    ownerList.hidden = !owner;
+    back.hidden = !owner;
+
+    messages.hidden = false;
+    form.hidden = false;
+    end.hidden = !owner;
+
+    el('chat-title').textContent = owner
+      ? 'Conversation'
+      : 'Chat with Domagoj';
+  }
+
+  // Pracenje online/offline statusa
+  onValue(
+    ref(ownerDb, 'presence/domagoj'),
+
+    snap => {
+      online = snap.val() === true;
+
+      if (!online && !owner && !root.hidden) {
+        setStatus(
+          'Domagoj is offline. Please use the contact form.'
+        );
+
+        form.hidden = true;
+
+      } else if (online && !owner && activeId) {
+        form.hidden = false;
+      }
+    },
+
+    err => {
+      setStatus('Status unavailable: ' + err.code);
+    }
+  );
+
+  // Prepoznavanje vlasnika
+  onAuthStateChanged(ownerAuth, user => {
+    owner = !!user && user.uid === OWNER_UID;
+    auth
