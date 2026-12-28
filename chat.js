@@ -212,6 +212,27 @@ function startChat() {
     }
     // Automatska promjena teksta prema statusu i jeziku
     function updateChatButton() {
+    const lang = document.documentElement.lang
+        ?.toLowerCase().startsWith("hr") ? "hr" : "en";
+
+    const text = online
+        ? (lang === "hr" ? "Razgovor uživo" : "Live Chat")
+        : (lang === "hr" ? "Pošalji poruku" : "Send a Message");
+
+    // Mijenjamo samo tekst, a ikonicu ostavljamo
+    const textNode = Array.from(chatButton.childNodes)
+        .find(node => node.nodeType === Node.TEXT_NODE);
+
+    if (textNode) {
+        textNode.textContent = " " + text;
+    } else {
+        const label = chatButton.querySelector(".chat-label");
+
+        if (label) {
+            label.textContent = text;
+        }
+    }
+} {
         const lang = document.documentElement.lang
             ?.toLowerCase().startsWith("hr") ? "hr" : "en";
 
