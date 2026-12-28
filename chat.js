@@ -210,11 +210,28 @@ function startChat() {
         el("chat-title").textContent =
             isOwner ? "Conversation" : "Chat with Domagoj";
     }
+    // Automatska promjena teksta prema statusu i jeziku
+    function updateChatButton() {
+        const lang = document.documentElement.lang
+            ?.toLowerCase().startsWith("hr") ? "hr" : "en";
 
+        chatButton.textContent = online
+            ? (lang === "hr" ? "Razgovor uživo" : "Live Chat")
+            : (lang === "hr" ? "Pošalji poruku" : "Send a Message");
+    }
+
+    // Prati promjenu jezika
+    const languageObserver = new MutationObserver(updateChatButton);
+
+    languageObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"]
+    });
     // Automatsko pracenje online/offline statusa
     onValue(ref(ownerDb, "presence/domagoj"), snapshot => {
 
         online = snapshot.val() === true;
+        updateChatButton();
 
         if (!online && !isOwner && !chatWindow.hidden) {
 
