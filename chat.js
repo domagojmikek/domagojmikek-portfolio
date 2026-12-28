@@ -236,9 +236,13 @@ function startChat() {
         const lang = document.documentElement.lang
             ?.toLowerCase().startsWith("hr") ? "hr" : "en";
 
-        chatButton.textContent = online
-            ? (lang === "hr" ? "Razgovor uživo" : "Live Chat")
-            : (lang === "hr" ? "Pošalji poruku" : "Send a Message");
+        const label = chatButton.querySelector(".chat-label");
+
+if (label) {
+    label.textContent = online
+        ? (lang === "hr" ? "Razgovor uživo" : "Live Chat")
+        : (lang === "hr" ? "Pošalji poruku" : "Send a Message");
+}
     }
 
     // Prati promjenu jezika
