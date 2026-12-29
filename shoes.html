@@ -4,6 +4,45 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sneaker Archive | Domagoj Mikek</title>
 <style>
+    /* Technical specifications dropdown */
+
+.specifications-dropdown {
+    margin-top: 25px;
+    border-top: 1px solid #bdbdbd;
+    padding-top: 12px;
+}
+
+.specifications-dropdown summary {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    list-style: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.specifications-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Trokutic */
+.specifications-dropdown summary::after {
+    content: "▼";
+    font-size: 10px;
+    transition: transform 0.3s ease;
+}
+
+/* Okretanje trokutica */
+.specifications-dropdown[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.specifications-dropdown .spec-table {
+    margin-top: 15px;
+}
 :root{font-family:Arial,Helvetica,sans-serif;color:#191919;background:#fff}*{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{cursor:pointer}.shell{width: 100%;
     max-width: none;
     margin: 0;
@@ -37,18 +76,22 @@ min-height: 600px;overflow:hidden;background:linear-gradient(90deg,#dedede 0%,#f
 <h2>THE STORY</h2>
 <div id="story"></div>
 
-<h2>TECHNICAL SPECIFICATIONS</h2>
+<details class="specifications-dropdown">
 
-<table class="spec-table">
-    <thead>
-        <tr>
-            <th>Specification</th>
-            <th>Details</th>
-        </tr>
-    </thead>
+    <summary>TECHNICAL SPECIFICATIONS</summary>
 
-    <tbody id="specs"></tbody>
-</table>
+    <table class="spec-table">
+        <thead>
+            <tr>
+                <th>Specification</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+
+        <tbody id="specs"></tbody>
+    </table>
+
+</details>
 </article><div class="shoe"><img id="shoe-image" src="./sneaker-cutout.png" alt="Yellow and black adidas Bad Bunny Gazelle Indoor sneaker"></div><span class="issue left">DOMAGOJ MIKek ©</span><span class="issue right" id="page-number">001</span></main>
 <footer class="bottom"><button id="previous" type="button">← Previous</button><span class="count" id="count">01 / 01</span><button id="next" type="button">Next →</button></footer>
 </div>
