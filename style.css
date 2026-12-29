@@ -565,3 +565,18 @@ nav .right a:hover {
     align-items: center;
     gap: 10px;
 }
+/* MOBILE - Center skills cards */
+
+@media (max-width: 800px) {
+
+    .skills-section .cells {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .skills-section .cells .cell {
+        margin: 5px;
+    }
+
+}
