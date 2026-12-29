@@ -31,14 +31,71 @@ min-height: 600px;overflow:hidden;background:linear-gradient(90deg,#dedede 0%,#f
 <body>
 <div class="shell">
 <header class="top"><a class="brand" href="./index.html">DOMAGOJ / SNEAKER ARCHIVE</a><nav><label for="shoe-select" class="kicker">Collection</label><select id="shoe-select" aria-label="Choose sneaker"></select><a class="back" href="./index.html">Back to portfolio ↗</a></nav></header>
-<main class="magazine" id="magazine" aria-label="Sneaker magazine spread"><article class="content"><div class="kicker">Personal collection / Issue 001</div><h1 id="brand">adidas</h1><div class="model" id="model">Bad Bunny Gazelle Indoor</div><div class="details" id="details"></div><h2>THE STORY</h2><p id="story"></p></article><div class="shoe"><img id="shoe-image" src="./sneaker-cutout.png" alt="Yellow and black adidas Bad Bunny Gazelle Indoor sneaker"></div><span class="issue left">DOMAGOJ MIKek ©</span><span class="issue right" id="page-number">001</span></main>
+<main class="magazine" id="magazine" aria-label="Sneaker magazine spread"><article class="content"><div class="kicker">Personal collection / Issue 001</div><h1 id="brand">adidas</h1><div class="model" id="model">Bad Bunny Gazelle Indoor</div><div class="details" id="details"></div><h2>THE STORY</h2>
+<div id="story"></div>
+
+<h2>THE STORY</h2>
+<div id="story"></div>
+
+<h2>TECHNICAL SPECIFICATIONS</h2>
+
+<table class="spec-table">
+    <thead>
+        <tr>
+            <th>Specification</th>
+            <th>Details</th>
+        </tr>
+    </thead>
+
+    <tbody id="specs"></tbody>
+</table>
+</article><div class="shoe"><img id="shoe-image" src="./sneaker-cutout.png" alt="Yellow and black adidas Bad Bunny Gazelle Indoor sneaker"></div><span class="issue left">DOMAGOJ MIKek ©</span><span class="issue right" id="page-number">001</span></main>
 <footer class="bottom"><button id="previous" type="button">← Previous</button><span class="count" id="count">01 / 01</span><button id="next" type="button">Next →</button></footer>
 </div>
 <script>
 // Add another sneaker by duplicating the object below and changing its fields.
 // Upload its transparent PNG alongside shoes.html and set image to its filename.
-const sneakers=[
- {brand:'adidas',model:'Bad Bunny Gazelle Indoor',details:['Color: Yellow / Black / Gum','Collaboration: Bad Bunny','Collection: Personal archive'],story:'A bold interpretation of a familiar silhouette. The warm yellow suede, contrasting black stripes and translucent gum sole make this pair stand out. I especially appreciate the mix of textures and the small Benito details that give the design its own identity.',image:'./sneaker-cutout.png',alt:'Yellow and black adidas Bad Bunny Gazelle Indoor sneaker'}
+const sneakers = [
+{
+    brand: "adidas",
+
+    model: "adidas Originals x Bad Bunny Gazelle Indoor – Solar Gold",
+
+    details: [
+        "Colorway: Solar Gold / Core Black / Gum",
+        "Model: adidas Gazelle Indoor",
+        "Collaboration: Bad Bunny x adidas Originals",
+        "Style Code: KI2592",
+        "Release Year: 2026"
+    ],
+
+    story: [
+        `The adidas Originals x Bad Bunny Gazelle Indoor reimagines the iconic terrace-inspired silhouette with a bold and distinctive Solar Gold colorway. Developed in collaboration with Puerto Rican artist Bad Bunny, this special edition combines classic adidas heritage with Benito's unconventional approach to design.`,
+
+        `The sneaker features a premium Solar Gold leather upper complemented by contrasting Core Black leather Three Stripes and heel detailing. Suede overlays add texture and depth, while the signature asymmetrical T-toe construction gives the shoe its distinctive character.`,
+
+        `One of the most recognizable elements is the padded double tongue, finished in contrasting olive tones. Additional collaborative details include the exposed sizing label on the heel, adidas benito branding on the lateral side, and co-branded insoles featuring adidas PARA BAD BUNNY lettering.`,
+
+        `The design is completed with a translucent gum rubber outsole, maintaining the classic Gazelle Indoor aesthetic while introducing a fresh interpretation of the original silhouette.`
+    ],
+
+    specs: [
+        ["Model Number / SKU", "KI2592"],
+        ["Colorway", "Solar Gold / Core Black / Gum"],
+        ["Upper", "Leather with Suede Overlays"],
+        ["Lining", "Textile"],
+        ["Outsole", "Gum Rubber"],
+        ["Closure", "Lace-up"],
+        ["Silhouette", "Gazelle Indoor"],
+        ["Collaboration", "Bad Bunny x adidas Originals"],
+        ["Release Date", "17 October 2026"],
+        ["Original Retail Price", "$140"]
+    ],
+
+    image: "./sneaker-cutout.png",
+
+    alt: "adidas Originals x Bad Bunny Gazelle Indoor Solar Gold"
+}
 ];
 const $=id=>document.getElementById(id);let current=0,turning=false;
 function render(){const s=sneakers[current];$('brand').textContent=s.brand;$('model').textContent=s.model;$('details').replaceChildren(...s.details.map(t=>{const d=document.createElement('div');d.textContent=t;return d}));$('story').textContent=s.story;$('shoe-image').src=s.image;$('shoe-image').alt=s.alt;$('shoe-select').value=String(current);$('page-number').textContent=String(current+1).padStart(3,'0');$('count').textContent=`${String(current+1).padStart(2,'0')} / ${String(sneakers.length).padStart(2,'0')}`;$('previous').disabled=current===0;$('next').disabled=current===sneakers.length-1}
