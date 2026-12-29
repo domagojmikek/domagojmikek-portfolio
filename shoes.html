@@ -171,6 +171,64 @@ min-height: 600px;overflow:hidden;background:linear-gradient(90deg,#dedede 0%,#f
     color: white;
     font-size: 14px;
 }
+    /* MOBILE FIX - Sneaker Archive */
+
+@media (max-width: 800px) {
+
+    .magazine {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        padding-bottom: 30px;
+    }
+
+    .content {
+        position: relative;
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+        padding: 25px 20px;
+        z-index: 2;
+    }
+
+    .shoe {
+        position: relative;
+        width: 95%;
+        max-width: 100%;
+        left: auto;
+        top: auto;
+        margin: 20px auto 40px;
+        transform: rotate(-5deg);
+        z-index: 1;
+    }
+
+    .shoe img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .sneaker-gallery {
+        position: relative;
+        top: auto;
+        right: auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        margin: 15px auto;
+        z-index: 5;
+    }
+
+    .issue {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        margin: 10px 20px;
+    }
+}
 </style>
 </head>
 <body>
