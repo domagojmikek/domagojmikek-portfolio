@@ -606,29 +606,3 @@ section {
         opacity: 0.*5;
     }
 }
-/* Hiking boot below navbar name */
-
-nav .left {
-    position: relative;
-}
-
-.navbar-hiking-decoration {
-    position: absolute;
-    top: 35px;
-    left: 0;
-
-    width: 160px;
-    height: auto;
-
-    pointer-events: none;
-    z-index: 1;
-}
-
-/* Mobile */
-
-@media (max-width: 800px) {
-    .navbar-hiking-decoration {
-        width: 90px;
-        top: 30px;
-    }
-}
