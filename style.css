@@ -671,3 +671,14 @@ section {
         height: 80px;
     }
 }
+/* Same heading style for Skills, Interests and Contact */
+
+.skills-section h2,
+.interests-section h2,
+.contact-section h2 {
+    font-family: inherit;
+    font-size: 35px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+}
