@@ -3,6 +3,7 @@
 const translations = {
     hr: {
         heroTitle: "Bok, ja sam Domagoj Mikek",
+
         heroText: `Magistar sam strojarstva s iskustvom rada kao tehnolog
         u tvrtki Končar Energetski transformatori. Usmjeren sam na
         optimizaciju proizvodnih procesa i razvoj tehnoloških rješenja.
@@ -25,37 +26,14 @@ const translations = {
         Nedavno sam počeo učiti JavaScript kako bih dodatno
         proširio svoje programerske vještine.`,
 
-        programming: "Programiranje",
-        hiking: "Planinarenje",
-        shoes: "Tenisice",
-        motor: "Motocikli",
+        sneakerCollection: "Kolekcija tenisica",
+        hikingAdventures: "Planinarske avanture",
 
-        programmingText: `Posljednjih nekoliko godina učim programiranje
-        i razvoj web-stranica, što je postalo jedan od mojih
-        omiljenih hobija. Volim istraživati različite tehnologije,
-        raditi na projektima i neprestano usavršavati svoje znanje.
-        Otvoren sam za savjete i suradnju.`,
-
-        hikingText: `Planinarim već godinama i zaista uživam
-        u vremenu provedenom u prirodi. Istraživanje planinarskih
-        staza, svladavanje novih terena i boravak na otvorenom
-        pomažu mi da ostanem aktivan.`,
-
-        shoesText: `Volim skupljati tenisice, ali svoju kolekciju
-        održavam umjerenom i usmjerenom na kvalitetu.
-        Cijenim jedinstven dizajn i raznolikost.
-        Sa zanimanjem pratim kulturu tenisica.`,
-
-        motorText: `Veliki sam ljubitelj motocikala i slobode
-        koju pružaju. Donedavno sam vozio Suzuki SV650,
-        koji sam često koristio za putovanja i planinarske izlete.
-        Nadam se da ću u budućnosti ponovno imati motocikl
-        i nastaviti istraživati nove ceste i mjesta.`,
-
-        contactText: `Strastveno me zanimaju planinarenje, boravak u prirodi i otkrivanje novih staza. 
+        contactText: `Strastveno me zanimaju planinarenje, boravak u prirodi i otkrivanje novih staza.
         Također sam veliki ljubitelj tenisica, posebno adidas modela, kolekcionarstva rijetkih modela i sneaker kulture.
-        Volim upoznavati ljude sličnih interesa, razmjenjivati iskustva i preporuke. 
-        Ako dijelimo neke od ovih strasti, slobodno mi se javite. Uvijek sam za dobro druženje i razmjenu mišljenja!`,
+        Volim upoznavati ljude sličnih interesa, razmjenjivati iskustva i preporuke.
+        Ako dijelimo neke od ovih strasti, slobodno mi se javite.
+        Uvijek sam za dobro druženje i razmjenu mišljenja!`,
 
         name: "Ime i prezime",
         email: "E-mail",
@@ -65,6 +43,7 @@ const translations = {
 
     en: {
         heroTitle: "Hi, I'm Domagoj Mikek",
+
         heroText: `A Master of Mechanical Engineering with experience
         as a technologist at Končar Power Transformers.
         Focused on optimizing manufacturing processes and
@@ -88,37 +67,14 @@ const translations = {
         Additionally, I have recently started learning JavaScript
         to further expand my programming skills.`,
 
-        programming: "Programming",
-        hiking: "Hiking",
-        shoes: "Shoes",
-        motor: "Motorcycles",
+        sneakerCollection: "Sneaker Collection",
+        hikingAdventures: "Hiking Adventures",
 
-        programmingText: `I have been learning programming and web
-        development for the past few years, and it has become
-        a passionate hobby of mine. I enjoy exploring different
-        technologies, working on projects, and continuously
-        improving my skills. I am open to advice and collaboration.`,
-
-        hikingText: `I have been hiking for years and truly enjoy
-        spending time in nature. Exploring trails, challenging
-        myself with new terrains, and experiencing the outdoors
-        help me stay active.`,
-
-        shoesText: `I enjoy collecting sneakers, but I keep my
-        collection balanced and focused on quality over quantity.
-        I appreciate unique design and diversity.
-        Sneaker culture is something I follow with interest.`,
-
-        motorText: `I have a deep passion for motorcycles and the
-        freedom they bring. Until recently, I owned a Suzuki SV650,
-        which I often used for road trips and hiking adventures.
-        I hope to own another motorcycle in the future and
-        continue exploring new roads and places.`,
-
-        contactText: `I'm passionate about hiking, exploring nature, and discovering new trails. 
-        I'm also a big sneaker enthusiast, particularly interested in adidas sneakers, collecting rare models, and sneaker culture. 
+        contactText: `I'm passionate about hiking, exploring nature, and discovering new trails.
+        I'm also a big sneaker enthusiast, particularly interested in adidas sneakers, collecting rare models, and sneaker culture.
         I enjoy connecting with like-minded people, sharing experiences, and exchanging recommendations.
-        If we share any of these passions, feel free to reach out. Always happy to connect and exchange ideas!`,
+        If we share any of these passions, feel free to reach out.
+        Always happy to connect and exchange ideas!`,
 
         name: "Name",
         email: "Email",
@@ -145,6 +101,7 @@ function changeLanguage(lang) {
         if (element) element.textContent = text;
     };
 
+    // Hero
     update(".hero-section .text h2", t.heroTitle);
     update(".hero-section .text p", t.heroText);
 
@@ -152,34 +109,24 @@ function changeLanguage(lang) {
     updateLink('.hero-section a[href="#interests"]', t.interests);
     updateLink('.hero-section a[href="#contact"]', t.contact);
 
+    // Skills
     update(".skills-section h2", t.skills);
     update(".skills-section .text", t.skillsText);
 
+    // Interests
     update(".interests-section h2", t.interests);
 
-    const interestLinks =
-        document.querySelectorAll(".interests-section .links a");
+    update(
+        '.interest-card[href="./shoes.html"] span',
+        t.sneakerCollection
+    );
 
-    [t.programming, t.hiking, t.shoes, t.motor]
-        .forEach((text, index) => {
-            const span = interestLinks[index]?.querySelector("span");
-            if (span) span.textContent = text;
-        });
+    update(
+        '.interest-card[href="./hiking.html"] span',
+        t.hikingAdventures
+    );
 
-    const paragraphs =
-        document.querySelectorAll(".interests-section .text p");
-
-    [
-        t.programmingText,
-        t.hikingText,
-        t.shoesText,
-        t.motorText
-    ].forEach((text, index) => {
-        if (paragraphs[index]) {
-            paragraphs[index].textContent = text;
-        }
-    });
-
+    // Contact
     update(".contact-section h2", t.contact);
     update(".contact-section .group .text", t.contactText);
 
@@ -189,10 +136,13 @@ function changeLanguage(lang) {
 
     update(".contact-section button[type='submit']", t.send);
 
+    // HTML language
     document.documentElement.lang = lang;
 
+    // Remember selected language
     localStorage.setItem("portfolioLanguage", lang);
 
+    // Active flag
     document.getElementById("lang-hr")
         ?.classList.toggle("active", lang === "hr");
 
