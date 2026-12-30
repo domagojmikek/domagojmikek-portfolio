@@ -93,6 +93,9 @@ const $ = id => document.getElementById(id);
 let current=0,turning=false,galleryIndex=0,galleryTouchStart=0;
 function render(){
   const s=sneakers[current];
+  // Apply special image position only to Benito
+document.getElementById("magazine")
+    .classList.toggle("benito-active", current === 1);
   $('brand').textContent=s.brand;
   $('model').textContent=s.model;
   $('issue-title').textContent=`Personal collection / Issue ${String(current+1).padStart(3,'0')}`;
