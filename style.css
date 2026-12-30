@@ -741,3 +741,15 @@ section {
         font-size: 12px;
     }
 }
+/* MONOCHROME SKILLS ICONS */
+
+.skills-section .cell img {
+    filter: grayscale(100%) brightness(0.45);
+    transition: filter 0.3s ease;
+}
+
+/* Subtle hover effect */
+
+.skills-section .cell:hover img {
+    filter: grayscale(100%) brightness(0.25);
+}
