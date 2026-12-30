@@ -19,18 +19,13 @@
 .magazine{display:flex;flex-direction:column;height:auto;min-height:100vh;overflow:visible;padding-bottom:30px;background:linear-gradient(180deg,#e9e9e9,#f4f4f4)}.magazine:before{display:none}.content{position:relative;width:100%;max-height:none;overflow:visible;padding:25px 20px;z-index:2}.content h1{font-size:42px}.content p{max-width:520px}.shoe{position:relative;width:95%;max-width:100%;left:auto;top:auto;margin:20px auto 40px;transform:rotate(-5deg);z-index:1}.shoe img{width:100%;height:auto;display:block}.sneaker-gallery{position:relative;top:auto;right:auto;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;margin:15px auto;z-index:5;order:2}.issue{position:relative;bottom:auto;left:auto;right:auto;margin:10px 20px}.issue.left{order:3}.issue.right{order:4}
 }
 @media(prefers-reduced-motion:reduce){.page-flip{animation:none;display:none}}
-  /* BENITO - IMAGE POSITION */
+ 
+  /* INDIVIDUAL SNEAKER POSITIONS */
 
-.magazine.benito-active .shoe {
-    top: calc(24% - 3cm);
+.shoe {
+    translate: var(--shoe-x, 0cm) var(--shoe-y, 0cm);
 }
 
-@media (max-width: 800px) {
-    .magazine.benito-active .shoe {
-        top: auto;
-        margin-top: calc(20px - 1cm);
-    }
-}
 </style>
 </head>
 <body>
@@ -537,10 +532,31 @@ const $ = id => document.getElementById(id);
 let current=0,turning=false,galleryIndex=0,galleryTouchStart=0;
 function render(){
   const s=sneakers[current];
-  // Apply special image position only to Benito
-document.getElementById("magazine")
-    .classList.toggle("benito-active", current === 1);
-  $('brand').textContent=s.brand;
+
+// Individual sneaker positioning
+const shoePositions = [
+    { x: 1,   y: -0.5 },  // 01 Solar Gold
+    { x: 0.5, y: 0 },     // 02 Benito
+    { x: 1.5, y: -1.5 },  // 03 Mylo
+    { x: 1.5, y: -1.2 },  // 04 Green Hemp
+    { x: 1.5, y: -1.2 },  // 05 Corduroy
+    { x: 1.5, y: -8 },    // 06 Aurora Coffee
+    { x: 1.5, y: -8 },    // 07 Y-3 Triple Black
+    { x: 1.5, y: -0.8 },  // 08 Blue Dawn
+    { x: 1.5, y: -0.8 },  // 09 Preloved Ink
+    { x: 1.5, y: -8 }     // 10 Preloved Yellow
+];
+
+const position = shoePositions[current] || { x: 0, y: 0 };
+
+const shoe = document.querySelector(".shoe");
+
+if (shoe) {
+    shoe.style.setProperty("--shoe-x", position.x + "cm");
+    shoe.style.setProperty("--shoe-y", position.y + "cm");
+}
+
+$('brand').textContent=s.brand;
   $('model').textContent=s.model;
   $('issue-title').textContent=`Personal collection / Issue ${String(current+1).padStart(3,'0')}`;
   $('details').replaceChildren(...s.details.map(t=>{const d=document.createElement('div');d.textContent=t;return d}));
