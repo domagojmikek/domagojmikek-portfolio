@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hr">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domagoj Mikek | Editorial</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Arial,Helvetica,sans-serif;background:#d9d1c3}
+.scene{position:relative;width:100vw;height:100dvh;overflow:hidden}
+/* One proportional 1536x1024 composition; entire composition scales as a unit. */
+.table-scene{position:absolute;width:max(100vw,150vh);aspect-ratio:1536/1024;left:50%;top:50%;transform:translate(-50%,-50%);background:url('./images/Sunlit Mountain Coffee Table Scene.png') center/100% 100% no-repeat}
+/* Magazine placement relative to the same table, not to the browser viewport. */
+.spread{position:absolute;width:59%;aspect-ratio:1536/1024;left:36%;top:24%;filter:drop-shadow(0 10px 15px #2c261f40)}
+.spread>.covers{position:relative;z-index:2;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.mag{position:absolute;z-index:3;display:block;border:0;background:transparent;cursor:pointer;outline-offset:3px}
+.mag:focus-visible{outline:2px solid #282828}
+.outdoor{left:11%;top:4%;width:48%;height:88%;transform:rotate(-10deg)}
+.sneaker{left:55%;top:6%;width:34%;height:85%;transform:rotate(7deg)}
+/* Note is behind the magazine image; its top edge and text remain exposed. */
+.paper-note{position:absolute;top:-12%;right:-4%;width:29%;z-index:1;transform:rotate(7deg);filter:drop-shadow(3px 5px 5px #0004)}
+.paper-note>img{display:block;width:100%;height:auto}
+.note-text{position:absolute;top:17%;left:19%;font-family:'Courier New',monospace;font-size:clamp(7px,1.05vw,16px);font-weight:700;letter-spacing:.04em;line-height:1.6;color:#302a24;white-space:nowrap}
+.note-text a{color:inherit;text-decoration:none;display:inline-block;position:relative;z-index:5}
+.note-text a:hover,.note-text a:focus-visible{text-decoration:underline}
+/* Exposed note is clickable even though magazine cover is visually in front. */
+.note-link{position:absolute;z-index:5;top:-8%;right:0;width:25%;height:13%;background:transparent;border:0;cursor:pointer}
+.sheen{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#fff4 47%,transparent 58%);background-size:240% 100%;background-position:100% 0;mix-blend-mode:screen;opacity:.25;animation:shine 9s ease-in-out infinite}
+@keyframes shine{0%,65%,100%{background-position:100% 0}80%{background-position:-100% 0}}
+.zoom{position:fixed;inset:0;z-index:20;background:#f0ece5;opacity:0;pointer-events:none;transition:opacity .55s}
+.zoom.active{opacity:1;pointer-events:auto}
+.mag.launching{animation:approach .65s ease-in forwards;z-index:6}
+@keyframes approach{to{scale:2.2;opacity:0}}
+@media(max-aspect-ratio:1/1){.table-scene{width:max(100vw,150vh)}.spread{width:62%;left:34%;top:26%}.paper-note{top:-14%}.note-text{font-size:clamp(7px,1.1vw,12px)}}
+@media(prefers-reduced-motion:reduce){.sheen{animation:none}.mag.launching{animation:none}.zoom{transition:none}}
+</style>
+</head>
+<body>
+<main class="scene" aria-label="Odaberi časopis">
+ <div class="table-scene">
+  <div class="spread">
+   <div class="paper-note">
+    <img src="./images/cjeduljica.png" alt="">
+    <div class="note-text"><div>DOMAGOJ MIKEK</div><a href="#" id="contact-link">CONTACT ↗</a></div>
+   </div>
+   <img class="covers" src="./images/Outdoor Journal and Sneaker Archive Covers.png" alt="Naslovnice časopisa Outdoor Journal i Sneaker Archive">
+   <button class="mag outdoor" type="button" aria-label="Otvori Outdoor Journal"></button>
+   <button class="mag sneaker" type="button" aria-label="Otvori Sneaker Archive"></button>
+   <div class="sheen" aria-hidden="true"></div>
+  </div>
+ </div>
+ <div class="zoom" aria-hidden="true"></div>
+</main>
+<script>
+const zoom=document.querySelector('.zoom');
+const sneaker=document.querySelector('.sneaker');
+sneaker.addEventListener('click',()=>{
+ sneaker.classList.add('launching');zoom.classList.add('active');
+ setTimeout(()=>{location.href='./shoes-test.html'},650);
+});
+document.querySelector('.outdoor').addEventListener('click',()=>alert('Outdoor Journal je u pripremi.'));
+document.getElementById('contact-link').addEventListener('click',event=>{
+ event.preventDefault();alert('Contact stranica je u pripremi.');
+});
+</script>
+</body>
+</html>
