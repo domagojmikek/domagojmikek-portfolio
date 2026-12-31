@@ -119,11 +119,15 @@ useMouseEvents:true});
  const prev=document.getElementById('prev'),next=document.getElementById('next'),choose=document.getElementById('choose'),counter=document.getElementById('counter');
  function sync(){const n=Math.min(sneakers.length-1,Math.floor(flip.getCurrentPageIndex()/2));prev.disabled=n===0;next.disabled=n===sneakers.length-1;choose.value=String(n);counter.textContent=`${String(n+1).padStart(2,'0')} / ${String(sneakers.length).padStart(2,'0')}`}
 prev.onclick = () => {
+    flip.getSettings().disableFlipByClick = false;
     flip.flipPrev();
+    flip.getSettings().disableFlipByClick = true;
 };
 
 next.onclick = () => {
+    flip.getSettings().disableFlipByClick = false;
     flip.flipNext();
+    flip.getSettings().disableFlipByClick = true;
 };
  choose.onchange=()=>flip.flip(Number(choose.value)*2);
  flip.on('flip',sync);sync();status.textContent='Test version: the original shoes.html is unchanged.';
