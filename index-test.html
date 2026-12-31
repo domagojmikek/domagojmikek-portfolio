@@ -27,6 +27,43 @@
 
     transform: translateX(-5%);
 }
+    /* VINTAGE PAPER NOTE */
+
+.paper-note {
+    position: absolute;
+    top: 0%;
+    right: -2%;
+    width: 28%;
+    z-index: 4;
+    transform: rotate(7deg);
+    filter: drop-shadow(4px 7px 7px rgba(0,0,0,.18));
+}
+
+.paper-note img {
+    display: block;
+    width: 100%;
+}
+
+.note-text {
+    position: absolute;
+    top: 35%;
+    left: 18%;
+    font-family: "Courier New", monospace;
+    font-size: clamp(9px, 1.1vw, 16px);
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 2;
+    color: #302a24;
+}
+
+.note-text a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.note-text a:hover {
+    text-decoration: underline;
+}
 </style>
 </head>
 <body>
@@ -35,9 +72,15 @@
   <img src="./images/Outdoor Journal and Sneaker Archive Covers.png" alt="Dvije naslovnice časopisa Outdoor Journal i Sneaker Archive">
   <button class="mag outdoor" aria-label="Otvori Outdoor Journal" data-destination="hiking.html"></button>
   <button class="mag sneaker" aria-label="Otvori Sneaker Archive" data-destination="shoes-test.html"></button>
-  <span class="masthead name">DOMAGOJ MIKEK</span>
-  <a class="masthead contact" href="contact-test.html">CONTACT ↗</a>
+ 
+<div class="paper-note">
+    <img src="./images/cjeduljica.png" alt="">
 
+    <div class="note-text">
+        <div>DOMAGOJ MIKEK</div>
+        <a href="./contact-test.html">CONTACT ↗</a>
+    </div>
+</div>
   <div class="sheen" aria-hidden="true"></div>
  </div>
  <div class="zoom" aria-hidden="true"></div>
