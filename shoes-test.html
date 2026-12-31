@@ -312,7 +312,9 @@ function changeSneakerPhoto(direction) {
 }
 
 function closeSneakerGallery() {
-    viewer.classList.remove('open');
+    setTimeout(() => {
+        viewer.classList.remove('open');
+    }, 150);
 }
 
 document.getElementById('close').addEventListener('click', (event) => {
