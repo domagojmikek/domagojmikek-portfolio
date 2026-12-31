@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sneaker Archive | Domagoj Mikek</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#191919;background:#fff}*{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{cursor:pointer}
+.shell{width:100%;margin:0;padding:0 18px}.top,.bottom{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-size:12px;font-weight:800;letter-spacing:.15em;text-decoration:none;color:inherit}.top nav{display:flex;align-items:center;gap:12px}.top select{max-width:270px;border:0;background:#f1f1f1;padding:12px;font-size:12px}.back{color:#333;text-decoration:none;font-size:12px}
+.magazine{position:relative;isolation:isolate;height:calc(100vh - 144px);min-height:600px;overflow:hidden;background:linear-gradient(90deg,#dedede 0%,#f2f2f2 49.5%,#d3d3d3 50%,#eee 51%,#dedede 100%);box-shadow:0 12px 35px #00000012;perspective:1300px}.magazine:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:40px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#0000001c 45%,#ffffff75 52%,transparent);z-index:5;pointer-events:none}
+.content{position:relative;z-index:3;width:30%;max-height:calc(100% - 24px);overflow-y:auto;padding:36px 12px 40px 36px;scrollbar-width:thin}.kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase}.content h1{font-size:clamp(32px,4vw,62px);letter-spacing:-.05em;line-height:.9;margin:18px 0 6px}.model{font-size:14px;font-weight:800;line-height:1.4;margin:12px 0}.details{font-size:11px;line-height:1.7;color:#444}.content h2{font-size:12px;letter-spacing:.08em;margin-top:30px}.content p{font-size:12px;line-height:1.8;color:#383838}
+.shoe{position:absolute;z-index:2;width:72%;max-width:1100px;left:30%;top:calc(24% - 2cm);transform:rotate(-5deg);filter:drop-shadow(18px 28px 18px #0004);pointer-events:none}.shoe img{width:100%;display:block}.issue{position:absolute;bottom:12px;font-size:10px;z-index:5}.issue.left{left:18px}.issue.right{right:18px}.bottom button{border:0;background:white;font-size:13px;font-weight:700;padding:18px 0}.bottom button:disabled{opacity:.3;cursor:default}.count{font-size:11px;color:#777}
+/* REALISTIC MAGAZINE PAGE TURN */
+
+.page-flip {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    z-index: 30;
+    pointer-events: none;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    box-shadow: -12px 0 25px rgba(0,0,0,.12);
+}
+
+.page-flip.next {
+    left: 50%;
+    transform-origin: left center;
+    background: linear-gradient(
+        90deg,
+        #d0d0d0 0%,
+        #f8f8f8 12%,
+        #ffffff 75%,
+        #e2e2e2 100%
+    );
+    animation: turnNext .9s ease-in-out forwards;
+}
+
+.page-flip.previous {
+    left: 0;
+    transform-origin: right center;
+    background: linear-gradient(
+        90deg,
+        #e2e2e2,
+        #ffffff 25%,
+        #f8f8f8 88%,
+        #d0d0d0
+    );
+    animation: turnPrevious .9s ease-in-out forwards;
+}
+
+@keyframes turnNext {
+    0% {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: rotateY(-90deg);
+        opacity: 1;
+    }
+    100% {
+        transform: rotateY(-180deg);
+        opacity: 0;
+    }
+}
+
+@keyframes turnPrevious {
+    0% {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: rotateY(90deg);
+        opacity: 1;
+    }
+    100% {
+        transform: rotateY(180deg);
+        opacity: 0;
+    }
+}
+.specifications-dropdown{margin-top:25px;border-top:1px solid #bdbdbd;padding-top:12px}.specifications-dropdown summary{cursor:pointer;font-size:12px;font-weight:700;letter-spacing:1px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}.specifications-dropdown summary::-webkit-details-marker{display:none}.specifications-dropdown summary::after{content:"▼";font-size:10px;transition:transform .3s ease}.specifications-dropdown[open] summary::after{transform:rotate(180deg)}.specifications-dropdown[open]{max-height:3cm;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#999 transparent}.spec-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:11px;text-align:left}.spec-table th,.spec-table td{padding:7px 5px;border-bottom:1px solid #bbb;vertical-align:top}.spec-table td:first-child{font-weight:700}
+.sneaker-gallery{position:absolute;top:20px;right:20px;z-index:20;display:flex;flex-direction:column;gap:8px}.sneaker-gallery button{width:1cm;height:1cm;padding:0;border:1px solid #ccc;background:white;cursor:pointer}.sneaker-gallery img{width:100%;height:100%;object-fit:cover}
+.gallery-lightbox{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.95)}.gallery-lightbox[hidden]{display:none!important}.gallery-lightbox img{max-width:90vw;max-height:90vh;object-fit:contain}.gallery-close,.gallery-prev,.gallery-next{position:absolute;z-index:10000;border:0;background:transparent;color:white;cursor:pointer;font-size:30px}.gallery-close{top:20px;right:30px}.gallery-prev{left:25px}.gallery-next{right:25px}#gallery-counter{position:absolute;bottom:20px;color:white;font-size:14px}
+@media(max-width:800px){
+.shell{padding:0 12px}.top{height:auto;min-height:72px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 5px}.top .brand{font-size:10px;letter-spacing:.5px;white-space:nowrap}.top nav{display:contents}.top .back{order:1;background:transparent;color:#111;padding:0;border-radius:0;font-size:10px;font-weight:700;white-space:nowrap;text-decoration:none}.top .back::before{content:"← "}.top label{order:2;font-size:10px}.top select{order:3;flex:1;min-width:160px;max-width:100%;font-size:11px}
+.magazine{display:flex;flex-direction:column;height:auto;min-height:100vh;overflow:visible;padding-bottom:30px;background:linear-gradient(180deg,#e9e9e9,#f4f4f4)}.magazine:before{display:none}.content{position:relative;width:100%;max-height:none;overflow:visible;padding:25px 20px;z-index:2}.content h1{font-size:42px}.content p{max-width:520px}.shoe{position:relative;width:95%;max-width:100%;left:auto;top:auto;margin:20px auto 40px;transform:rotate(-5deg);z-index:1}.shoe img{width:100%;height:auto;display:block}.sneaker-gallery{position:relative;top:auto;right:auto;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;margin:15px auto;z-index:5;order:2}.issue{position:relative;bottom:auto;left:auto;right:auto;margin:10px 20px}.issue.left{order:3}.issue.right{order:4}
+}
+@media(prefers-reduced-motion:reduce){.page-flip{animation:none;display:none}}
+ 
+  /* INDIVIDUAL SNEAKER POSITIONS */
+
+.shoe {
+    translate: var(--shoe-x, 0cm) var(--shoe-y, 0cm);
+}
+/* MOBILE - RESET SNEAKER POSITIONS */
+
+@media (max-width: 800px) {
+
+    .shoe {
+        translate: 0 0 !important;
+        transform: none !important;
+
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+
+        margin: 20px auto 30px !important;
+        object-fit: contain;
+    }
+
+}
+/* MOBILE PAGE TURN */
+
+@media (max-width: 800px) {
+
+    .page-flip {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        left: 0 !important;
+    }
+
+    .page-flip.next {
+        transform-origin: left center;
+    }
+
+    .page-flip.previous {
+        transform-origin: right center;
+    }
+} 
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><a class="brand" href="./index.html">DOMAGOJ / SNEAKER ARCHIVE</a><nav><label for="shoe-select" class="kicker">Collection</label><select id="shoe-select" aria-label="Choose sneaker"></select><a class="back" href="./index.html">Back to portfolio ↗</a></nav></header>
+<main class="magazine" id="magazine" aria-label="Sneaker magazine spread">
+<div class="sneaker-gallery" id="sneaker-gallery" aria-label="Sneaker photographs"></div>
+<article class="content"><div class="kicker" id="issue-title">Personal collection / Issue 001</div><h1 id="brand">adidas</h1><div class="model" id="model"></div><div class="details" id="details"></div><h2>THE STORY</h2><div id="story"></div>
+<details class="specifications-dropdown" id="specifications"><summary>TECHNICAL SPECIFICATIONS</summary><table class="spec-table"><thead><tr><th>Specification</th><th>Details</th></tr></thead><tbody id="spec-body"></tbody></table></details>
+</article>
+<div class="shoe"><img id="shoe-image" src="./sneaker-cutout.png" alt="adidas Gazelle Indoor sneaker"></div>
+<span class="issue left">domagoj mikek ©</span><span class="issue right" id="page-number">001</span>
+</main>
+<footer class="bottom"><button id="previous" type="button">← Previous</button><span class="count" id="count">01 / 02</span><button id="next" type="button">Next →</button></footer>
+</div>
+<!-- Fullscreen sneaker gallery -->
+<div id="gallery-lightbox" class="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-label="Sneaker photo viewer"><button class="gallery-close" onclick="closeGallery()" aria-label="Close gallery">✕</button><button class="gallery-prev" onclick="changeGallery(-1)" aria-label="Previous photo">❮</button><img id="gallery-full-image" src="" alt="Sneaker gallery photo"><button class="gallery-next" onclick="changeGallery(1)" aria-label="Next photo">❯</button><div id="gallery-counter"></div></div>
+<script>
+const sneakers = [
+  {
+    brand: "adidas",
+    model: "adidas Originals x Bad Bunny Gazelle Indoor – Solar Gold",
+    details: ["Colorway: Solar Gold / Core Black / Gum","Model: adidas Gazelle Indoor","Collaboration: Bad Bunny x adidas Originals","Style Code: KI2592","Release Year: 2026"],
+    story: [
+      `The adidas Originals x Bad Bunny Gazelle Indoor reimagines the iconic terrace-inspired silhouette with a bold and distinctive Solar Gold colorway. Developed in collaboration with Puerto Rican artist Bad Bunny, this special edition combines classic adidas heritage with Benito's unconventional approach to design.`,
+      `The sneaker features a premium Solar Gold leather upper complemented by contrasting Core Black leather Three Stripes and heel detailing. Suede overlays add texture and depth, while the signature asymmetrical T-toe construction gives the shoe its distinctive character.`,
+      `One of the most recognizable elements is the padded double tongue, finished in contrasting olive tones. Additional collaborative details include the exposed sizing label on the heel, adidas benito branding on the lateral side, and co-branded insoles featuring adidas PARA BAD BUNNY lettering.`,
+      `The design is completed with a translucent gum rubber outsole, maintaining the classic Gazelle Indoor aesthetic while introducing a fresh interpretation of the original silhouette.`
+    ],
+    specs: [["Model Number / SKU","KI2592"],["Colorway","Solar Gold / Core Black / Gum"],["Upper","Leather with Suede Overlays"],["Lining","Textile"],["Outsole","Gum Rubber"],["Closure","Lace-up"],["Silhouette","Gazelle Indoor"],["Collaboration","Bad Bunny x adidas Originals"],["Release Date","17 October 2026"],["Original Retail Price","$140"]],
+    image: "./sneaker-cutout.png",
+    alt: "adidas Originals x Bad Bunny Gazelle Indoor Solar Gold",
+    gallery: [1,2,3,4,5].map(n => `./images/KI2592-${n}.jpeg`)
+  },
+  {
+    brand: "adidas",
+    model: "Bad Bunny x adidas Originals Gazelle Indoor – Benito",
+    details: ["Colorway: Core White / Core Black / Gum","Model: adidas Gazelle Indoor","Collaboration: Bad Bunny x adidas Originals","Nickname: Benito","Style Code: IF9735","Release Date: September 21, 2024"],
+    story: [
+      `The Bad Bunny x adidas Originals Gazelle Indoor "Benito" reimagines one of adidas' most iconic silhouettes through the creative vision of Puerto Rican artist Bad Bunny. Combining classic terrace-inspired aesthetics with unconventional design elements, this collaboration introduces a distinctive interpretation of the traditional Gazelle Indoor.`,
+      `The sneaker features a premium off-white leather upper complemented by textured light grey suede overlays across the forefoot, eyestays and heel. Its signature oversized, asymmetrical T-toe construction creates a warped appearance, giving the shoe a unique and unconventional silhouette.`,
+      `Contrasting black leather Three Stripes, a black collar and a distinctive double-layered tongue add depth to the otherwise neutral color palette. The removable outer tongue layer offers additional styling possibilities, while the rope laces reinforce the sneaker's distinctive collaborative identity.`,
+      `One of the most recognizable details is the exposed adidas sizing label stitched onto the suede heel panel, replacing the traditional placement found on standard Gazelle models. The lateral side features the special "adidas benito" branding, while the insoles display the collaborative "adidas Para Bad Bunny" lettering.`,
+      `The design is completed with a semi-translucent gum rubber outsole, combining vintage adidas aesthetics with Bad Bunny's experimental approach to sneaker design.`
+    ],
+    specs: [["Model Number / SKU","IF9735"],["Colorway","Core White / Core Black / Gum"],["Upper","Leather"],["Overlays","Hairy suede"],["Lining","Textile"],["Outsole","Semi-translucent gum rubber"],["Tongue","Removable double-layered tongue"],["Laces","Rope laces"],["Silhouette","Gazelle Indoor"],["Collaboration","Bad Bunny"],["Nickname","Benito"],["Release Date","21 September 2024"],["Original Retail Price","$140"]],
+    image: "./images/IF9735-cutout.png",
+    alt: "Bad Bunny x adidas Gazelle Indoor Benito Core White Core Black Gum",
+    // Until extra photos are uploaded, show the actual main image as the sole gallery thumbnail.
+    gallery: [
+    "./images/IF9735-1.jpeg",
+    "./images/IF9735-2.jpeg",
+    "./images/IF9735-3.jpeg",
+    "./images/IF9735-4.jpeg",
+    "./images/IF9735-5.jpeg"
+]
+  }
+  ,
+{
+    brand: "adidas",
+
+    model: "Sean Wotherspoon x adidas Gazelle Indoor – Mylo",
+
+    details: [
+        "Colorway: Orange / Pink / Blue",
+        "Model: adidas Gazelle Indoor",
+        "Collaboration: Sean Wotherspoon x adidas Originals",
+        "Nickname: Mylo",
+        "Style Code: ID2686",
+        "Release Date: October 13, 2023",
+        "Limited Edition: 200 pairs worldwide"
+    ],
+
+    story: [
+        `The Sean Wotherspoon x adidas Originals Gazelle Indoor "Mylo" represents a unique fusion of sneaker culture, experimental design and sustainable innovation. Created in collaboration with renowned designer and Round Two co-founder Sean Wotherspoon, this special edition reinterprets the classic Gazelle Indoor silhouette through the use of unconventional materials and vibrant colors.`,
+
+        `The standout feature is the upper, constructed using Mylo, an innovative mushroom-based material developed as an alternative to traditional leather. Its natural, earthy base is brought to life with intricate embroidered detailing in vibrant shades of orange, pastel pink and light blue, creating a distinctive multicolored appearance.`,
+
+        `The iconic serrated adidas Three Stripes are finished in white synthetic leather, contrasting with the colorful upper. Additional white detailing appears on the heel tab, featuring Sean Wotherspoon branding. His signature "SW" logos are also incorporated into the tongue labels and heel details.`,
+
+        `Inside, the sneaker features cork sockliners decorated with Sean Wotherspoon's branding, reinforcing the collaboration's nature-inspired aesthetic. Underfoot, a semi-translucent gum rubber outsole completes the design, combining classic Gazelle Indoor styling with a contemporary twist.`,
+
+        `Released as an extremely limited edition of just 200 individually numbered pairs, the Mylo Gazelle Indoor stands out as one of the more experimental and collectible collaborations in the adidas Gazelle lineup.`
+    ],
+
+    specs: [
+        ["Model Number / SKU", "ID2686"],
+        ["Colorway", "Orange / Pink / Blue"],
+        ["Upper", "Mylo mushroom-based material"],
+        ["Detailing", "Multicolor embroidery"],
+        ["Three Stripes", "White synthetic leather"],
+        ["Heel Tab", "White with SW branding"],
+        ["Insoles", "Cork with SW branding"],
+        ["Outsole", "Semi-translucent gum rubber"],
+        ["Silhouette", "Gazelle Indoor"],
+        ["Collaboration", "Sean Wotherspoon"],
+        ["Release Date", "13 October 2023"],
+        ["Original Retail Price", "$180"],
+        ["Limited Edition", "200 pairs"]
+    ],
+
+    image: "./images/ID2686-cutout.png",
+
+    alt: "Sean Wotherspoon x adidas Gazelle Indoor Mylo",
+
+    gallery: [
+        "./images/ID2686-1.jpeg",
+        "./images/ID2686-2.jpeg",
+        "./images/ID2686-3.jpeg",
+        "./images/ID2686-4.jpeg",
+        "./images/ID2686-5.jpeg"
+    ]
+}
+  ,
+{
+    brand: "adidas",
+
+    model: "Sean Wotherspoon x adidas Gazelle Indoor – Green Hemp",
+
+    details: [
+        "Colorway: Collegiate Green / Cloud White / Gum",
+        "Model: adidas Gazelle Indoor",
+        "Collaboration: Sean Wotherspoon x adidas Originals",
+        "Nickname: Green Hemp",
+        "Style Code: IG1456",
+        "Release Date: November 17, 2023"
+    ],
+
+    story: [
+        `The Sean Wotherspoon x adidas Originals Gazelle Indoor "Green Hemp" brings together vintage-inspired aesthetics, distinctive craftsmanship and a more sustainable approach to sneaker design. Created in collaboration with American designer and sneaker collector Sean Wotherspoon, this special edition reinterprets the classic Gazelle Indoor silhouette through natural materials and intricate detailing.`,
+
+        `The sneaker features a distinctive woven hemp upper in Collegiate Green, decorated with elaborate white and green embroidered stitching patterns inspired by vintage textiles and traditional craftsmanship. The natural texture of the hemp gives the shoe a unique appearance, setting it apart from conventional leather and suede Gazelle releases.`,
+
+        `The iconic adidas Three Stripes are constructed from serrated white leather, creating a striking contrast against the deep green upper. The design is complemented by pearly white laces and a textured tongue featuring adidas branding.`,
+
+        `One of the most eye-catching details is the bright orange heel tab, which features Sean Wotherspoon's signature branding alongside the adidas Trefoil logo. Inside, the sneaker incorporates a cork sockliner with additional Sean Wotherspoon branding, reinforcing the collaboration's nature-inspired aesthetic.`,
+
+        `The design is completed with a semi-translucent gum rubber outsole featuring distinctive circular traction patterns. The translucent rubber extends slightly upwards around the lower edge of the upper, creating a subtle mudguard effect.`,
+
+        `Combining natural hemp materials, intricate embroidery and signature collaborative details, the Green Hemp Gazelle Indoor represents a distinctive addition to Sean Wotherspoon's adidas collection.`
+    ],
+
+    specs: [
+        ["Model Number / SKU", "IG1456"],
+        ["Colorway", "Collegiate Green / Cloud White / Gum"],
+        ["Upper", "Woven hemp"],
+        ["Detailing", "White and green embroidery"],
+        ["Three Stripes", "Serrated white leather"],
+        ["Heel Tab", "Orange with SW branding"],
+        ["Tongue", "Textured with adidas branding"],
+        ["Laces", "Pearly white"],
+        ["Insoles", "Cork with SW branding"],
+        ["Outsole", "Semi-translucent gum rubber"],
+        ["Silhouette", "Gazelle Indoor"],
+        ["Collaboration", "Sean Wotherspoon"],
+        ["Release Date", "November 17, 2023"],
+        ["Original Retail Price", "$140"]
+    ],
+
+    image: "./images/IG1456-cutout.png",
+
+    alt: "Sean Wotherspoon x adidas Gazelle Indoor Green Hemp",
+
+    gallery: [
+        "./images/IG1456-1.jpeg",
+        "./images/IG1456-2.jpeg",
+        "./images/IG1456-3.jpeg",
+        "./images/IG1456-4.jpeg",
+        "./images/IG1456-5.jpeg"
+    ]
+}
+  ,
+{
+    brand: "adidas",
+
+    model: "Sean Wotherspoon x adidas Gazelle Indoor – Corduroy",
+
+    details: [
+        "Colorway: Ecru Tint / Shadow Navy / Gum",
+        "Model: adidas Gazelle Indoor",
+        "Collaboration: Sean Wotherspoon x adidas Originals",
+        "Nickname: Corduroy / Kaleidoscopic Lens",
+        "Style Code: IG2849",
+        "Release Date: May 27, 2023"
+    ],
+
+    story: [
+        `The Sean Wotherspoon x adidas Originals Gazelle Indoor "Corduroy" brings together vintage-inspired design, playful graphics and sustainable materials. Created in collaboration with renowned American designer and Round Two co-founder Sean Wotherspoon, this special edition reimagines the classic Gazelle Indoor silhouette with a bold aesthetic inspired by 1970s graphic art and retro textile patterns.`,
+
+        `The sneaker features an off-white Ecru Tint corduroy upper decorated with vibrant, multicolored abstract illustrations. The flowing shapes and overlapping prints incorporate playful floral and nature-inspired motifs, creating a distinctive kaleidoscopic effect. Each pair features a slightly different arrangement of graphics, making every sneaker unique.`,
+
+        `The iconic adidas Three Stripes are constructed from Shadow Navy suede, complemented by matching suede eyestays and navy laces. Burgundy accents appear on the heel tab, adding contrast to the colorful upper. Sean Wotherspoon's signature peace symbol is embroidered on the heel, while gold-foil Gazelle branding and adidas Trefoil tongue labels complete the collaborative details.`,
+
+        `Inside, the sneaker features cork insoles decorated with Sean Wotherspoon branding, continuing the nature-inspired theme of the collection.`,
+
+        `The design is finished with a semi-translucent gum rubber outsole that allows subtle glimpses of the colorful upper's pattern through the translucent material, adding another distinctive element to the overall design.`,
+
+        `Combining corduroy textures, vintage-inspired illustrations and unconventional color combinations, the Corduroy Gazelle Indoor represents Sean Wotherspoon's unmistakable creative vision and passion for retro design.`
+    ],
+
+    specs: [
+        ["Model Number / SKU", "IG2849"],
+        ["Colorway", "Ecru Tint / Shadow Navy / Gum"],
+        ["Upper", "Corduroy textile"],
+        ["Graphics", "Multicolored abstract prints"],
+        ["Three Stripes", "Shadow Navy suede"],
+        ["Eyestays", "Shadow Navy suede"],
+        ["Heel Tab", "Burgundy suede"],
+        ["Laces", "Navy"],
+        ["Insoles", "Cork with SW branding"],
+        ["Outsole", "Semi-translucent gum rubber"],
+        ["Silhouette", "Gazelle Indoor"],
+        ["Collaboration", "Sean Wotherspoon"],
+        ["Release Date", "May 27, 2023"],
+        ["Original Retail Price", "$140"]
+    ],
+
+    image: "./images/IG2849-cutout.png",
+
+    alt: "Sean Wotherspoon x adidas Gazelle Indoor Corduroy",
+
+    gallery: [
+        "./images/IG2849-1.jpeg",
+        "./images/IG2849-2.jpeg",
+        "./images/IG2849-3.jpeg",
+        "./images/IG2849-4.jpeg",
+        "./images/IG2849-5.jpeg"
+    ]
+}
+  ,
+{
+    brand: "adidas",
+
+    model: "Wales Bonner x adidas Gazelle Pony – Aurora Coffee",
+
+    details: [
+        "Colorway: Aurora Coffee / Wonder White / Core Black",
+        "Model: adidas Gazelle Pony",
+        "Collaboration: Wales Bonner x adidas Originals",
+        "Style Code: KK3640",
+        "Release Date: April 17, 2026"
+    ],
+
+    story: [
+        `The Wales Bonner x adidas Originals Gazelle Pony brings together the timeless heritage of adidas and the refined, craft-inspired aesthetic of British-Jamaican designer Grace Wales Bonner. This special collaboration reinterprets the iconic Gazelle silhouette through luxurious textures, rich earthy tones and distinctive artisanal details.`,
+
+        `The sneaker features a premium dark brown pony hair leather upper, creating a rich and tactile surface that gives the classic Gazelle a sophisticated, vintage-inspired appearance. The natural hair-on finish adds depth and character, setting this edition apart from traditional suede and leather Gazelle releases.`,
+
+        `The iconic adidas Three Stripes are finished in contrasting Wonder White leather, complemented by carefully executed decorative stitching. The heel features a black croc-embossed leather panel with a debossed adidas Trefoil logo, adding another layer of texture and craftsmanship.`,
+
+        `A distinctive woven tongue label displays the collaborative adidas Originals and Wales Bonner branding. The sneaker is completed with speckled rope laces, subtle metallic detailing around the collar and a durable gum rubber outsole that preserves the classic terrace-inspired character of the Gazelle.`,
+
+        `Combining premium materials, understated colors and traditional craftsmanship, the Gazelle Pony reflects Wales Bonner's distinctive approach to sportswear, blending adidas heritage with contemporary luxury fashion.`
+    ],
+
+    specs: [
+        ["Model Number / SKU", "KK3640"],
+        ["Colorway", "Aurora Coffee / Wonder White / Core Black"],
+        ["Upper", "Pony hair leather"],
+        ["Three Stripes", "Wonder White leather"],
+        ["Heel Tab", "Croc-embossed black leather"],
+        ["Lining", "Textile"],
+        ["Tongue", "Woven collaborative label"],
+        ["Laces", "Speckled rope laces"],
+        ["Outsole", "Gum rubber"],
+        ["Silhouette", "Gazelle Pony"],
+        ["Collaboration", "Wales Bonner"],
+        ["Release Date", "April 17, 2026"],
+        ["Original Retail Price", "€200"]
+    ],
+
+    image: "./images/KK3640-cutout.png",
+
+    alt: "Wales Bonner x adidas Gazelle Pony Aurora Coffee",
+
+    gallery: [
+        "./images/KK3640-1.jpeg",
+        "./images/KK3640-2.jpeg",
+        "./images/KK3640-3.jpeg",
+        "./images/KK3640-4.jpeg",
+        "./images/KK3640-5.jpeg"
+    ]
+}
+  ,
+{
+    brand: "adidas",
+
+    model: "adidas Y-3 Gazelle – Triple Black",
+
+    details: [
+        "Colorway: Black / Black / Black",
+        "Model: adidas Y-3 Gazelle",
+        "Collection: adidas Y-3",
+        "Designer: Yohji Yamamoto",
+        "Style Code: LA6689",
+        "Release Year: 2026"
+    ],
+
+    story: [
+        `The adidas Y-3 Gazelle reinterprets one of adidas' most iconic silhouettes through the avant-garde design philosophy of Japanese designer Yohji Yamamoto. Part of the adidas Y-3 collection, this sophisticated edition combines classic sportswear heritage with contemporary luxury and minimalist aesthetics.`,
+
+        `The sneaker features a premium smooth black leather upper, delivering a refined appearance and a supple feel. Its monochromatic Triple Black color scheme extends throughout the entire shoe, including the upper, Three Stripes, heel and outsole, creating a clean and understated look.`,
+
+        `One of the most distinctive design elements is the unconventional drawstring-style lacing system, which replaces the traditional Gazelle laces with a more minimal and streamlined construction. This detail gives the sneaker a contemporary, fashion-forward character while maintaining the recognizable Gazelle profile.`,
+
+        `The interior features a soft leather lining complemented by textile details, providing a comfortable and refined fit. The classic adidas silhouette is completed with a durable black rubber outsole, preserving the shoe's original sporting heritage while reinforcing its modern monochromatic aesthetic.`,
+
+        `Combining premium leather, understated detailing and Yohji Yamamoto's distinctive design language, the Y-3 Gazelle represents a sophisticated evolution of an adidas classic.`
+    ],
+
+    specs: [
+        ["Model Number / SKU", "LA6689"],
+        ["Colorway", "Black / Black / Black"],
+        ["Upper", "Premium leather"],
+        ["Three Stripes", "Black"],
+        ["Lacing", "Drawstring-style laces"],
+        ["Lining", "Leather / Textile"],
+        ["Outsole", "Black rubber"],
+        ["Silhouette", "Gazelle"],
+        ["Collection", "adidas Y-3"],
+        ["Designer", "Yohji Yamamoto"],
+        ["Original Retail Price", "$300"]
+    ],
+
+    image: "./images/LA6689-cutout.png",
+
+    alt: "adidas Y-3 Gazelle Triple Black",
+
+    gallery: [
+        "./images/LA6689-1.jpeg",
+        "./images/LA6689-2.jpeg",
+        "./images/LA6689-3.jpeg",
+        "./images/LA6689-4.jpeg",
+        "./images/LA6689-5.jpeg"
+    ]
+}
+  ,
+{
+    brand: "adidas",
+
+    model: "adidas Gazelle Indoor – Blue Dawn",
+
+    details: [
+        "Colorway: Blue Dawn / Collegiate Burgundy / Core Green",
+        "Model: adidas Gazelle Indoor",
+        "Brand: adidas Originals",
+        "Style Code: IG4994",
+        "Release Date: August 25, 2023"
+    ],
+
+    story: [
+        `The adidas Originals Gazelle Indoor "Blue Dawn" brings a fresh and distinctive color combination to one of adidas' most iconic terrace-inspired silhouettes. Originally designed as an indoor training shoe, the Gazelle Indoor has evolved into a timeless lifestyle classic, appreciated for its clean proportions and vintage sporting heritage.`,
+
+        `The sneaker features a soft Blue Dawn suede upper, creating a subtle pastel-blue appearance with a premium textured finish. The iconic serrated adidas Three Stripes stand out in a contrasting combination of Collegiate Burgundy and Core Green, adding a bold multicolor element to the side panels.`,
+
+        `A Collegiate Burgundy leather heel tab complements the darker stripes, while the cream-colored tongue and lace area provide a neutral contrast against the blue upper. White laces and subtle adidas Trefoil branding on the tongue complete the classic look.`,
+
+        `Additional signature details include the traditional T-toe suede overlay, gold-foil "Gazelle" lettering positioned alongside the Three Stripes, and a soft textile lining for everyday comfort.`,
+
+        `The design is finished with the characteristic translucent gum rubber outsole, featuring the distinctive raised sidewall construction that defines the Gazelle Indoor silhouette. The sole combines a vintage appearance with reliable traction and durability.`,
+
+        `Combining pastel suede, contrasting leather accents and a classic gum sole, the Blue Dawn Gazelle Indoor offers a distinctive interpretation of adidas' terrace heritage.`
+    ],
+
+    specs: [
+        ["Model Number / SKU", "IG4994"],
+        ["Colorway", "Blue Dawn / Collegiate Burgundy / Core Green"],
+        ["Upper", "Suede"],
+        ["Three Stripes", "Burgundy and Core Green"],
+        ["Heel Tab", "Collegiate Burgundy leather"],
+        ["Tongue", "Cream textile"],
+        ["Laces", "White"],
+        ["Lining", "Soft textile"],
+        ["Outsole", "Translucent gum rubber"],
+        ["Silhouette", "Gazelle Indoor"],
+        ["Branding", "Gold Gazelle lettering / Trefoil"],
+        ["Release Date", "August 25, 2023"],
+        ["Original Retail Price", "$150 / €150"]
+    ],
+
+    image: "./images/IG4994-cutout.png",
+
+    alt: "adidas Gazelle Indoor Blue Dawn",
+
+    gallery: [
+        "./images/IG4994-1.jpeg",
+        "./images/IG4994-2.jpeg",
+        "./images/IG4994-3.jpeg",
+        "./images/IG4994-4.jpeg",
+        "./images/IG4994-5.jpeg"
+    ]
+}
+  ,
+{
+    brand: "adidas",
+
+    model: "adidas Gazelle Indoor – Preloved Ink",
+
+    details: [
+        "Colorway: Preloved Ink / Cloud White / Shadow Navy",
+        "Model: adidas Gazelle Indoor",
+        "Brand: adidas Originals",
+        "Style Code: JI3522",
+        "Release Date: March 2025"
+    ],
+
+    story: [
+        `The adidas Originals Gazelle Indoor "Preloved Ink" offers a refined interpretation of the iconic terrace-inspired silhouette, combining classic adidas heritage with a timeless dark blue color palette.`,
+
+        `The sneaker features a rich Preloved Ink upper, complemented by contrasting Cloud White details and subtle Shadow Navy accents. Its sleek, low-profile construction preserves the original Gazelle proportions while introducing a distinctive color combination that gives the shoe a sophisticated vintage appearance.`,
+
+        `The iconic adidas Three Stripes provide a recognizable contrast against the dark blue upper, while the traditional T-toe construction reinforces the model's authentic Gazelle heritage. Carefully placed branding details and classic lace-up fastening maintain the clean and understated aesthetic.`,
+
+        `Inside, a synthetic lining provides everyday comfort, while the durable rubber outsole ensures reliable grip and flexibility. The characteristic translucent gum rubber sole adds a vintage-inspired finish and remains one of the defining features of the Gazelle Indoor silhouette.`,
+
+        `Originally developed as an indoor training shoe, the Gazelle has evolved into a timeless lifestyle classic. The Preloved Ink edition continues this legacy with a versatile colorway that combines effortlessly with both casual and contemporary streetwear outfits.`
+    ],
+
+    specs: [
+        ["Model Number / SKU", "JI3522"],
+        ["Colorway", "Preloved Ink / Cloud White / Shadow Navy"],
+        ["Upper", "Leather and synthetic materials"],
+        ["Three Stripes", "Contrasting details"],
+        ["Lining", "Synthetic textile"],
+        ["Closure", "Lace-up"],
+        ["Outsole", "Rubber / Gum"],
+        ["Silhouette", "Gazelle Indoor"],
+        ["Collection", "adidas Originals"],
+        ["Release Date", "March 2025"],
+        ["Original Retail Price", "$120 / £95"]
+    ],
+
+    image: "./images/JI3522-cutout.png",
+
+    alt: "adidas Gazelle Indoor Preloved Ink",
+
+    gallery: [
+        "./images/JI3522-0.jpeg",
+        "./images/JI3522-1.jpeg",
+        "./images/JI3522-2.jpeg",
+        "./images/JI3522-4.jpeg",
+        "./images/JI3522-5.jpeg"
+    ]
+}
+ ,
+{
+    brand: "adidas",
+
+    model: "adidas Gazelle Indoor – Preloved Yellow",
+
+    details: [
+        "Colorway: Preloved Yellow / Cloud White / Dark Blue",
+        "Model: adidas Gazelle Indoor",
+        "Brand: adidas Originals",
+        "Style Code: IE0540",
+        "Release Date: August 31, 2023"
+    ],
+
+    story: [
+        `The adidas Originals Gazelle Indoor "Preloved Yellow" delivers a vibrant reinterpretation of the iconic terrace-inspired silhouette, combining retro sporting heritage with a bold and distinctive color palette.`,
+
+        `The sneaker features a lightweight Preloved Yellow textile upper, complemented by suede overlays around the toe box and eyestays. The combination of materials creates an interesting contrast in texture while maintaining the classic low-profile Gazelle construction.`,
+
+        `The iconic serrated adidas Three Stripes stand out in Cloud White, providing a crisp contrast against the bright yellow background. Additional detailing includes a Dark Blue leather heel tab featuring a contrasting red Trefoil logo, adding a distinctive finishing touch to the design.`,
+
+        `The traditional suede T-toe overlay preserves the recognizable Gazelle aesthetic, while gold-foil "Gazelle" lettering on the lateral side completes the classic adidas branding.`,
+
+        `Inside, the sneaker features a comfortable textile and leather lining, designed for everyday wear. The design is finished with an off-white rubber outsole, offering a slightly vintage appearance that complements the warm yellow upper.`,
+
+        `Combining lightweight textile construction, suede detailing and contrasting navy accents, the Preloved Yellow Gazelle Indoor offers a fresh and playful take on one of adidas' most recognizable silhouettes.`
+    ],
+
+    specs: [
+        ["Model Number / SKU", "IE0540"],
+        ["Colorway", "Preloved Yellow / Cloud White / Dark Blue"],
+        ["Upper", "Textile / Leather"],
+        ["Toe Overlay", "Suede"],
+        ["Eyestays", "Suede"],
+        ["Three Stripes", "Cloud White"],
+        ["Heel Tab", "Dark Blue"],
+        ["Heel Branding", "Red Trefoil"],
+        ["Lining", "Textile / Leather"],
+        ["Outsole", "Rubber"],
+        ["Silhouette", "Gazelle Indoor"],
+        ["Collection", "adidas Originals"],
+        ["Release Date", "August 31, 2023"],
+        ["Original Retail Price", "$120"]
+    ],
+
+    image: "./images/IE0540-cutout.png",
+
+    alt: "adidas Gazelle Indoor Preloved Yellow",
+
+    gallery: [
+        "./images/IE0540-1.jpeg",
+        "./images/IE0540-2.jpeg",
+        "./images/IE0540-3.jpeg",
+        "./images/IE0540-4.jpeg",
+        "./images/IE0540-5.jpeg"
+    ]
+} 
+];
+const $ = id => document.getElementById(id);
+let current=0,turning=false,galleryIndex=0,galleryTouchStart=0;
+function render(){
+  const s=sneakers[current];
+
+// Individual sneaker positioning
+const shoePositions = [
+    { x: 1,   y: -0.5 },  // 01 Solar Gold
+    { x: 0.5, y: -1.5 },     // 02 Benito
+    { x: 1.5, y: -1.5 },  // 03 Mylo
+    { x: 1.5, y: -1.2 },  // 04 Green Hemp
+    { x: 1.5, y: -1.2 },  // 05 Corduroy
+    { x: 1.5, y: -13 },    // 06 Aurora Coffee
+    { x: 1.5, y: -13 },    // 07 Y-3 Triple Black
+    { x: 1.5, y: -0.8 },  // 08 Blue Dawn
+    { x: 1.5, y: -0.8 },  // 09 Preloved Ink
+    { x: 1.5, y: -13 }     // 10 Preloved Yellow
+];
+
+const position = shoePositions[current] || { x: 0, y: 0 };
+
+const shoe = document.querySelector(".shoe");
+
+if (shoe) {
+    shoe.style.setProperty("--shoe-x", position.x + "cm");
+    shoe.style.setProperty("--shoe-y", position.y + "cm");
+}
+
+$('brand').textContent=s.brand;
+  $('model').textContent=s.model;
+  $('issue-title').textContent=`Personal collection / Issue ${String(current+1).padStart(3,'0')}`;
+  $('details').replaceChildren(...s.details.map(t=>{const d=document.createElement('div');d.textContent=t;return d}));
+  $('story').replaceChildren(...s.story.map(t=>{const p=document.createElement('p');p.textContent=t;return p}));
+  $('spec-body').replaceChildren(...s.specs.map(([label,value])=>{const tr=document.createElement('tr');for(const text of [label,value]){const td=document.createElement('td');td.textContent=text;tr.append(td)}return tr}));
+  $('shoe-image').src=s.image;$('shoe-image').alt=s.alt;
+  $('shoe-select').value=String(current);
+  $('page-number').textContent=String(current+1).padStart(3,'0');
+  $('count').textContent=`${String(current+1).padStart(2,'0')} / ${String(sneakers.length).padStart(2,'0')}`;
+  $('previous').disabled=current===0;$('next').disabled=current===sneakers.length-1;
+  $('specifications').open=false;
+  $('sneaker-gallery').replaceChildren(...s.gallery.map((src,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Open sneaker photo ${i+1}`);b.onclick=()=>openGallery(i);const img=document.createElement('img');img.src=src;img.alt=`Sneaker photo ${i+1}`;b.append(img);return b}));
+}
+function go(index) {
+    if (
+        turning ||
+        index < 0 ||
+        index >= sneakers.length ||
+        index === current
+    ) return;
+
+    turning = true;
+
+    const direction = index > current ? "next" : "previous";
+
+    const page = document.createElement("div");
+    page.className = "page-flip " + direction;
+
+    $("magazine").append(page);
+
+    setTimeout(() => {
+        current = index;
+        render();
+    }, 450);
+
+    setTimeout(() => {
+        page.remove();
+        turning = false;
+    }, 900);
+}
+sneakers.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${String(i+1).padStart(2,'0')} / ${s.model}`;$('shoe-select').append(o)});
+$('previous').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('shoe-select').onchange=e=>go(Number(e.target.value));
+function showGalleryImage(){const images=sneakers[current].gallery;$('gallery-full-image').src=images[galleryIndex];$('gallery-counter').textContent=`${galleryIndex+1} / ${images.length}`;const many=images.length>1;document.querySelector('.gallery-prev').hidden=!many;document.querySelector('.gallery-next').hidden=!many}
+function openGallery(index){galleryIndex=index;$('gallery-lightbox').hidden=false;document.body.style.overflow='hidden';showGalleryImage()}
+function closeGallery(){$('gallery-lightbox').hidden=true;document.body.style.overflow=''}
+function changeGallery(direction){const count=sneakers[current].gallery.length;galleryIndex=(galleryIndex+direction+count)%count;showGalleryImage()}
+document.addEventListener('keydown',event=>{if($('gallery-lightbox').hidden)return;if(event.key==='Escape')closeGallery();if(event.key==='ArrowRight')changeGallery(1);if(event.key==='ArrowLeft')changeGallery(-1)});
+$('gallery-lightbox').addEventListener('touchstart',e=>{galleryTouchStart=e.changedTouches[0].screenX},{passive:true});
+$('gallery-lightbox').addEventListener('touchend',e=>{const diff=e.changedTouches[0].screenX-galleryTouchStart;if(Math.abs(diff)>50)changeGallery(diff<0?1:-1)},{passive:true});
+$('gallery-lightbox').addEventListener('click',e=>{if(e.target===$('gallery-lightbox'))closeGallery()});
+render();
+</script>
+    <script src="./pageflip.js"></script>
+<!-- Visual in this file was generated with Microsoft Copilot. -->
+</body>
+</html>
