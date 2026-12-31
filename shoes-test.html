@@ -110,7 +110,10 @@ try{
   const thumbs=node('div','thumbs');s.gallery.forEach((src,j)=>{const b=node('button','');b.type='button';b.setAttribute('aria-label',`Open photo ${j+1}`);const img=node('img','');img.src=src;img.alt='';b.append(img);b.addEventListener('click',()=>{document.getElementById('full').src=src;document.getElementById('viewer').classList.add('open')});thumbs.append(b)});ri.append(thumbs,node('div','number',String(i+1).padStart(3,'0')));right.append(ri);book.append(left,right);
   const opt=node('option','',`${String(i+1).padStart(2,'0')} / ${s.model}`);opt.value=i;document.getElementById('choose').append(opt);
  });
- const flip=new St.PageFlip(book,{width:900,height:700,size:'stretch',minWidth:150,maxWidth:2200,minHeight:300,maxHeight:1200,showCover:false,usePortrait:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.3,mobileScrollSupport:false});
+ const flip=new St.PageFlip(book,{width:900,height:700,size:'stretch',minWidth:150,maxWidth:2200,minHeight:300,maxHeight:1200,showCover:false,usePortrait:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.3,mobileScrollSupport:false,
+disableFlipByClick:true,
+showPageCorners:false,
+useMouseEvents:true});
  flip.loadFromHTML(book.querySelectorAll('.page'));
  const prev=document.getElementById('prev'),next=document.getElementById('next'),choose=document.getElementById('choose'),counter=document.getElementById('counter');
  function sync(){const n=Math.min(sneakers.length-1,Math.floor(flip.getCurrentPageIndex()/2));prev.disabled=n===0;next.disabled=n===sneakers.length-1;choose.value=String(n);counter.textContent=`${String(n+1).padStart(2,'0')} / ${String(sneakers.length).padStart(2,'0')}`}
