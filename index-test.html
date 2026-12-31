@@ -34,6 +34,22 @@ body{font-family:Arial,Helvetica,sans-serif;background:#d9d1c3}
 @keyframes approach{to{scale:2.2;opacity:0}}
 @media(max-aspect-ratio:1/1){.table-scene{width:max(100vw,150vh)}.spread{width:62%;left:34%;top:26%}.paper-note{top:-14%}.note-text{font-size:clamp(7px,1.1vw,12px)}}
 @media(prefers-reduced-motion:reduce){.sheen{animation:none}.mag.launching{animation:none}.zoom{transition:none}}
+/* MAGAZINE HOVER EFFECT */
+
+.mag {
+    transition: transform 0.3s ease, filter 0.3s ease;
+    cursor: pointer;
+}
+
+.outdoor:hover {
+    transform: rotate(-10deg) translateY(-8px);
+    filter: drop-shadow(0 10px 12px rgba(0,0,0,0.3));
+}
+
+.sneaker:hover {
+    transform: rotate(7deg) translateY(-8px);
+    filter: drop-shadow(0 10px 12px rgba(0,0,0,0.3));
+}
 </style>
 </head>
 <body>
