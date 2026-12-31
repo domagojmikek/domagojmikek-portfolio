@@ -15,7 +15,7 @@
 .leftpage details{margin-top:25px;border-top:1px solid #bdbdbd;padding-top:12px;max-height:120px;overflow:auto;scrollbar-width:thin}
 .leftpage summary{cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.06em}
 .rightpage .inner{position:relative;display:block;padding:20px}
-.rightpage .hero{position:absolute;top:17%;left:-10%;width:118%;height:74%;object-fit:contain;transform:translate(var(--shoe-dx,0px),var(--shoe-dy,0px)) rotate(-5deg);filter:drop-shadow(18px 24px 16px #0004)}
+.rightpage .hero{position:absolute;top:17%;left:-10%;width:118%;height:74%;object-fit:contain;transform:translate(var(--shoe-dx,0px),var(--shoe-dy,0px)) rotate(-5deg) scale(var(--shoe-scale,1));filter:drop-shadow(18px 24px 16px #0004)}
 .rightpage .thumbs{position:absolute;top:20px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:5}
 .rightpage .thumbs button{width:38px;height:38px;flex:0 0 38px}
 .rightpage .number{position:absolute;bottom:12px;right:18px;font-size:10px}
@@ -129,6 +129,7 @@ try{
   const [dx,dy]=offsets[i]||[0,0];
   hero.style.setProperty('--shoe-dx',dx+'px');
   hero.style.setProperty('--shoe-dy',dy+'px');
+  hero.style.setProperty('--shoe-scale', shoeScales[i]);
   ri.append(hero);
   const thumbs=node('div','thumbs');s.gallery.forEach((src,j)=>{const b=node('button','');b.type='button';b.setAttribute('aria-label',`Open photo ${j+1}`);const img=node('img','');img.src=src;img.alt='';b.append(img);b.addEventListener('click',()=>{document.getElementById('full').src=src;document.getElementById('viewer').classList.add('open')});thumbs.append(b)});ri.append(thumbs,node('div','number',String(i+1).padStart(3,'0')));right.append(ri);book.append(left,right);
   const opt=node('option','',`${String(i+1).padStart(2,'0')} / ${s.model}`);opt.value=i;document.getElementById('choose').append(opt);
