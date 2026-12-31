@@ -64,6 +64,31 @@
 .note-text a:hover {
     text-decoration: underline;
 }
+    /* MAGAZINE SIZE AND POSITION */
+
+.spread {
+    width: 66vw;
+    left: calc(48% - 1cm);
+    top: 12%;
+    transform: translateX(-5%);
+}
+    /* NOTE BEHIND MAGAZINE */
+
+.paper-note {
+    top: -5%;
+    right: -5%;
+    width: 28%;
+    z-index: 1;
+}
+
+.spread > img {
+    position: relative;
+    z-index: 2;
+}
+
+.note-text {
+    z-index: 3;
+}
 </style>
 </head>
 <body>
