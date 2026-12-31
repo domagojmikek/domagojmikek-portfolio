@@ -229,7 +229,8 @@ html,body{min-height:100%;width:100%}
 const status=document.getElementById('status');const book=document.getElementById('book');
 try{
  if(!window.St?.PageFlip)throw Error('StPageFlip library did not load. Check your connection.');
- const html=await (await fetch('./shoes.html',{cache:'no-store'})).text();
+ const html=await (await fetch('./shoes-mobile.html',{cache:'no-store'})).text();
+
  const match=html.match(/const\s+sneakers\s*=\s*(\[[\s\S]*?\])\s*;\s*const\s+\$/);
  if(!match)throw Error('Could not read sneaker data from shoes.html.');
  const sneakers=Function('return ('+match[1]+')')();
