@@ -53,14 +53,14 @@ if (window.matchMedia('(max-width: 800px)').matches) {
 
 /* Full viewport magazine and original top-right selector */
 html,body{min-height:100%;width:100%}
-.bar{height:72px;padding:10px 18px;flex-wrap:nowrap}
+.bar{height:52px;padding:8px 18px;flex-wrap:nowrap}
 .header-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
 .header-actions label{font-size:10px;text-transform:uppercase;letter-spacing:.12em}
 .header-actions select{background:#f1f1f1;border:0;padding:12px;max-width:270px;font-size:12px}
 .header-actions a{font-size:12px;font-weight:normal;white-space:nowrap}
 .stage{height:calc(100dvh - 144px);min-height:550px;padding:0 18px;display:flex;align-items:stretch}
 .book{width:100%;max-width:none;height:100%}
-.controls{height:72px;padding:0 18px}
+.controls{height:52px;padding:0 18px}
 .rightpage .hero{width:145%;height:88%;left:-23%;top:6%;object-fit:contain;max-width:none}
 .rightpage .thumbs{z-index:10}
 @media(max-width:800px){
@@ -73,7 +73,12 @@ html,body{min-height:100%;width:100%}
 }
 
 /* Final layout: full-width spread, no horizontal scrollbar */
-.stage{height:calc(100dvh - 144px);min-height:590px;padding:0 12px;align-items:center}
+.stage{
+    height:calc(100dvh - 104px);
+    min-height:0;
+    padding:0 12px;
+    align-items:center;
+}
 .book{width:100%;max-width:none}
 .rightpage .inner{overflow:hidden}
 .rightpage .hero{width:130%;height:82%;left:-16%;top:10%;max-width:none}
