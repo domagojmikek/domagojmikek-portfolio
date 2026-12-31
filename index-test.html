@@ -10,20 +10,22 @@
 
 .scene {
     background-image: url("./images/Sunlit Mountain Coffee Table Scene.png");
-    background-size: cover;
+    background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
+    background-color: #e8dfd3;
 }
 
 /* MAGAZINE POSITION */
 
 .spread {
     position: absolute;
-    width: 66vw;;
+
+    width: min(66vw, 88vh);
     max-width: none;
 
-left: calc(48% - 4cm);
-top: calc(12% + 2cm);
+    left: calc(48% - 4cm);
+    top: 12%;
 
     transform: translateX(-5%);
 }
