@@ -82,6 +82,25 @@ clip-path: polygon(
 .mag:active {
     background: rgba(255,255,255,0.2);
 }
+    /* SHINE ONLY ON MAGAZINE COVERS */
+
+.sheen-outdoor {
+    clip-path: polygon(
+        12.25% 11.5%,
+        55.75% 1.5%,
+        69.25% 88%,
+        23.25% 97%
+    );
+}
+
+.sheen-sneaker {
+    clip-path: polygon(
+        54% 3.5%,
+        90% 11%,
+        82.5% 97%,
+        65% 91%
+    );
+}
 </style>
 </head>
 <body>
@@ -95,7 +114,8 @@ clip-path: polygon(
    <img class="covers" src="./images/Outdoor Journal and Sneaker Archive Covers.png" alt="Naslovnice časopisa Outdoor Journal i Sneaker Archive">
    <button class="mag outdoor" type="button" aria-label="Otvori Outdoor Journal"></button>
    <button class="mag sneaker" type="button" aria-label="Otvori Sneaker Archive"></button>
-   <div class="sheen" aria-hidden="true"></div>
+   <div class="sheen sheen-outdoor" aria-hidden="true"></div>
+<div class="sheen sheen-sneaker" aria-hidden="true"></div>
   </div>
  </div>
  <div class="zoom" aria-hidden="true"></div>
