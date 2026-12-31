@@ -75,6 +75,16 @@ html,body{min-height:100%;width:100%}
 .leftpage .inner>details table{width:100%;font-size:10px;margin-top:8px;table-layout:fixed;overflow-wrap:anywhere}
 .leftpage .inner>details td{padding:5px 3px}
 @media(max-width:800px){.leftpage .inner>details{left:54%;width:43%;top:8px;padding:4px;max-height:33%}.leftpage .inner>details summary{font-size:9px}}
+/* HIDE STORY SCROLLBAR */
+
+.leftpage .inner {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.leftpage .inner::-webkit-scrollbar {
+    display: none;
+}
 </style></head><body>
 <header class="bar"><strong>DOMAGOJ / SNEAKER ARCHIVE · BOOK TEST</strong><div class="header-actions"><label for="choose">Collection</label><select id="choose" aria-label="Choose sneaker"></select><a href="./shoes.html">Original archive ↗</a></div></header>
 <div id="status" role="status" hidden>Loading sneaker collection…</div><main class="stage"><div id="book" class="book"></div></main>
