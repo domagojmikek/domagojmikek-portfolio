@@ -198,7 +198,20 @@ html,body{min-height:100%;width:100%}
     <button id="gallery-next" aria-label="Next photo">❯</button>
 
     <div id="gallery-counter"></div>
-</div> class="viewer" role="dialog" aria-label="Gallery viewer"><button id="close" aria-label="Close">✕</button><img id="full" alt="Sneaker photo"></div>
+<div id="viewer" class="viewer" role="dialog"
+     aria-modal="true" aria-label="Sneaker gallery">
+
+    <button id="close" aria-label="Close gallery">✕</button>
+
+    <button id="gallery-prev" aria-label="Previous photo">❮</button>
+
+    <img id="full" alt="Sneaker photo">
+
+    <button id="gallery-next" aria-label="Next photo">❯</button>
+
+    <div id="gallery-counter"></div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
 <script>
 (async()=>{
@@ -312,9 +325,7 @@ function changeSneakerPhoto(direction) {
 }
 
 function closeSneakerGallery() {
-    setTimeout(() => {
-        viewer.classList.remove('open');
-    }, 150);
+    viewer.classList.remove('open');
 }
 
 document.getElementById('close').addEventListener('click', (event) => {
