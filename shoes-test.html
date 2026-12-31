@@ -279,6 +279,11 @@ let galleryIndex = 0;
 let touchStartX = 0;
 
 const viewer = document.getElementById('viewer');
+    ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click'].forEach(type => {
+    viewer.addEventListener(type, event => {
+        event.stopPropagation();
+    });
+});
 const fullImage = document.getElementById('full');
 
 function showSneakerPhoto() {
