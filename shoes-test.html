@@ -113,6 +113,19 @@ try{
   // Model-specific gentle offsets within the right page. Original 13cm offsets
   // compensated for different cutout whitespace and cannot be reused here.
   const offsets=[[-4,-6],[0,-12],[8,-14],[8,-12],[8,-12],[8,-18],[8,-18],[8,-8],[8,-8],[8,-18]];
+  const shoeScales = [
+    1,    // 01 Solar Gold
+    1,    // 02 Benito
+    1,    // 03 Mylo
+    1,    // 04 Green Hemp
+    1,    // 05 Corduroy
+    1.4,  // 06 Aurora Coffee
+    1.4,  // 07 Y-3 Triple Black
+    1,    // 08 Blue Dawn
+    1,    // 09 Preloved Ink
+    1.4   // 10 Preloved Yellow
+];
+
   const [dx,dy]=offsets[i]||[0,0];
   hero.style.setProperty('--shoe-dx',dx+'px');
   hero.style.setProperty('--shoe-dy',dy+'px');
