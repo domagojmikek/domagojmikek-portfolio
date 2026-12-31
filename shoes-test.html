@@ -85,6 +85,63 @@ html,body{min-height:100%;width:100%}
 .leftpage .inner::-webkit-scrollbar {
     display: none;
 }
+ /* FULLSCREEN GALLERY */
+
+.viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.95);
+}
+
+.viewer.open {
+    display: flex;
+}
+
+.viewer img {
+    max-width: 88vw;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+#close,
+#gallery-prev,
+#gallery-next {
+    position: absolute;
+    z-index: 100000;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#close {
+    top: 20px;
+    right: 25px;
+}
+
+#gallery-prev {
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#gallery-next {
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#gallery-counter {
+    position: absolute;
+    bottom: 20px;
+    color: white;
+    font-size: 13px;
+}
 </style></head><body>
 <header class="bar"><strong>DOMAGOJ / SNEAKER ARCHIVE · BOOK TEST</strong><div class="header-actions"><label for="choose">Collection</label><select id="choose" aria-label="Choose sneaker"></select><a href="./shoes.html">Original archive ↗</a></div></header>
 <div id="status" role="status" hidden>Loading sneaker collection…</div><main class="stage"><div id="book" class="book"></div></main>
@@ -143,7 +200,10 @@ try{
   hero.style.setProperty('--shoe-dy',dy+'px');
   hero.style.setProperty('--shoe-scale', shoeScales[i]);
   ri.append(hero);
-  const thumbs=node('div','thumbs');s.gallery.forEach((src,j)=>{const b=node('button','');b.type='button';b.setAttribute('aria-label',`Open photo ${j+1}`);const img=node('img','');img.src=src;img.alt='';b.append(img);b.addEventListener('click',()=>{document.getElementById('full').src=src;document.getElementById('viewer').classList.add('open')});thumbs.append(b)});ri.append(thumbs,node('div','number',String(i+1).padStart(3,'0')));right.append(ri);book.append(left,right);
+  const thumbs=node('div','thumbs');s.gallery.forEach((src,j)=>{const b=node('button','');b.type='button';b.setAttribute('aria-label',`Open photo ${j+1}`);const img=node('img','');img.src=src;img.alt='';b.append(img);b.addEventListener('click', (event) => {
+    event.stopPropagation();
+    openSneakerGallery(s.gallery, j);
+});thumbs.append(b)});ri.append(thumbs,node('div','number',String(i+1).padStart(3,'0')));right.append(ri);book.append(left,right);
   const opt=node('option','',`${String(i+1).padStart(2,'0')} / ${s.model}`);opt.value=i;document.getElementById('choose').append(opt);
  });
  const flip=new St.PageFlip(book,{width:900,height:700,size:'stretch',minWidth:150,maxWidth:2200,minHeight:300,maxHeight:1200,showCover:false,usePortrait:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.3,mobileScrollSupport:false,
@@ -174,7 +234,71 @@ next.onclick = () => {
 };
  flip.on('flip',sync);sync();status.textContent='Test version: the original shoes.html is unchanged.';
 }catch(e){status.textContent='Unable to load test: '+e.message;console.error(e)}
- document.getElementById('close').onclick=()=>document.getElementById('viewer').classList.remove('open');
- document.getElementById('viewer').onclick=e=>{if(e.target.id==='viewer')e.currentTarget.classList.remove('open')};
+let galleryImages = [];
+let galleryIndex = 0;
+let touchStartX = 0;
+
+const viewer = document.getElementById('viewer');
+const fullImage = document.getElementById('full');
+
+function showSneakerPhoto() {
+    fullImage.src = galleryImages[galleryIndex];
+
+    document.getElementById('gallery-counter').textContent =
+        `${galleryIndex + 1} / ${galleryImages.length}`;
+}
+
+function openSneakerGallery(images, index) {
+    galleryImages = images;
+    galleryIndex = index;
+
+    showSneakerPhoto();
+    viewer.classList.add('open');
+}
+
+function changeSneakerPhoto(direction) {
+    if (!galleryImages.length) return;
+
+    galleryIndex =
+        (galleryIndex + direction + galleryImages.length)
+        % galleryImages.length;
+
+    showSneakerPhoto();
+}
+
+function closeSneakerGallery() {
+    viewer.classList.remove('open');
+}
+
+document.getElementById('close').onclick = closeSneakerGallery;
+
+document.getElementById('gallery-prev').onclick = () => {
+    changeSneakerPhoto(-1);
+};
+
+document.getElementById('gallery-next').onclick = () => {
+    changeSneakerPhoto(1);
+};
+
+document.addEventListener('keydown', (event) => {
+    if (!viewer.classList.contains('open')) return;
+
+    if (event.key === 'Escape') closeSneakerGallery();
+    if (event.key === 'ArrowLeft') changeSneakerPhoto(-1);
+    if (event.key === 'ArrowRight') changeSneakerPhoto(1);
+});
+
+viewer.addEventListener('touchstart', (event) => {
+    touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+viewer.addEventListener('touchend', (event) => {
+    const difference =
+        event.changedTouches[0].screenX - touchStartX;
+
+    if (Math.abs(difference) > 50) {
+        changeSneakerPhoto(difference < 0 ? 1 : -1);
+    }
+}, { passive: true });
 })();
 </script></body></html>
