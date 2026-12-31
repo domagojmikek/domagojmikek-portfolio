@@ -117,8 +117,13 @@ useMouseEvents:true});
  flip.loadFromHTML(book.querySelectorAll('.page'));
  const prev=document.getElementById('prev'),next=document.getElementById('next'),choose=document.getElementById('choose'),counter=document.getElementById('counter');
  function sync(){const n=Math.min(sneakers.length-1,Math.floor(flip.getCurrentPageIndex()/2));prev.disabled=n===0;next.disabled=n===sneakers.length-1;choose.value=String(n);counter.textContent=`${String(n+1).padStart(2,'0')} / ${String(sneakers.length).padStart(2,'0')}`}
- prev.onclick=()=>flip.flip(Math.max(0,Math.floor(flip.getCurrentPageIndex()/2)-1)*2);
- next.onclick=()=>flip.flip(Math.min(sneakers.length-1,Math.floor(flip.getCurrentPageIndex()/2)+1)*2);
+prev.onclick = () => {
+    flip.flipPrev();
+};
+
+next.onclick = () => {
+    flip.flipNext();
+};
  choose.onchange=()=>flip.flip(Number(choose.value)*2);
  flip.on('flip',sync);sync();status.textContent='Test version: the original shoes.html is unchanged.';
 }catch(e){status.textContent='Unable to load test: '+e.message;console.error(e)}
