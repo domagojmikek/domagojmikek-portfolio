@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<title>Sneaker Archive</title>
+<script>if(window.matchMedia('(max-width: 800px)').matches)location.replace('./shoes-mobile.html');</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;color:#191919;background:#fff}
+body{display:grid;grid-template-rows:clamp(44px,6dvh,58px) minmax(0,1fr) clamp(44px,6dvh,58px);overflow:hidden}
+.bar,.controls{min-height:0;height:100%;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;flex-wrap:nowrap}
+.bar strong{font-size:12px;letter-spacing:.12em}
+.bar a{color:inherit;text-decoration:none;font-size:12px;white-space:nowrap}
+.header-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
+.header-actions label{font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+.header-actions select{background:#f1f1f1;border:0;padding:9px;max-width:270px;font-size:12px}
+.controls button{background:#fff;color:#191919;border:0;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:700}
+.controls button:hover:not(:disabled){text-decoration:underline}
+.controls button:disabled{opacity:.3;cursor:default}
+.controls #counter{font-size:13px}
+.stage{background:#fff;min-height:0;min-width:0;height:100%;width:100%;padding:2px 10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.book{width:100%;height:100%;min-width:0;min-height:0;max-width:none}
+.page{background:#f0f0f0;overflow:hidden;border:1px solid #ddd}
+.leftpage{background:linear-gradient(90deg,#dedede 0%,#f2f2f2 96%,#d3d3d3 100%)}
+.rightpage{background:linear-gradient(90deg,#d3d3d3 0%,#f1f1f1 6%,#dedede 100%)}
+.inner{height:100%;padding:22px;overflow:auto}
+.kicker{font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.leftpage .inner{position:relative;isolation:isolate;padding:clamp(14px,2.4vh,32px) 22px 25px 36px;scrollbar-width:none;-ms-overflow-style:none}
+.leftpage .inner::-webkit-scrollbar{display:none}
+.leftpage .inner h1{font-size:clamp(32px,3.8vw,62px);line-height:.9;letter-spacing:-.05em;margin:18px 0 6px}
+.leftpage .model{font-size:14px;font-weight:800;line-height:1.4;margin:12px 0}
+.leftpage .details{font-size:11px;line-height:1.7;color:#444}
+.leftpage .inner h2{font-size:12px;letter-spacing:.08em;margin-top:30px}
+.leftpage .inner p{font-size:12px;line-height:1.8;color:#383838}
+.leftpage .inner>details{position:absolute;top:14px;left:calc(43% + 2cm);width:calc(53% - 2cm);margin:0;padding:8px 6px 0;border-top:1px solid #aaa;max-height:34%;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#999 transparent;background:#ededed;z-index:5;font-size:12px}
+.leftpage .inner>details:not([open]){max-height:44px;overflow:hidden}
+.leftpage .inner>details summary{cursor:pointer;list-style:none;font-size:10px;font-weight:700;letter-spacing:.02em;overflow-wrap:anywhere}
+.leftpage .inner>details summary::-webkit-details-marker{display:none}
+.leftpage .inner>details table{width:100%;font-size:10px;margin-top:8px;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse}
+.leftpage .inner>details td{padding:5px 3px;border-bottom:1px solid #ccc}
+.rightpage .inner{position:relative;display:block;padding:20px;overflow:hidden}
+.rightpage .hero{position:absolute;width:130%;height:82%;left:-16%;top:10%;max-width:none;object-fit:contain;transform:translate(var(--shoe-dx,0px),var(--shoe-dy,0px)) rotate(-5deg) scale(var(--shoe-scale,1));filter:drop-shadow(18px 24px 16px #0004)}
+.rightpage .thumbs{position:absolute;top:20px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:10}
+.rightpage .thumbs button{padding:0;border:1px solid #bbb;background:white;width:38px;height:38px;flex:0 0 38px;cursor:pointer}
+.rightpage .thumbs img{width:100%;height:100%;object-fit:cover}
+.rightpage .number{position:absolute;bottom:12px;right:18px;font-size:10px}
+.viewer{position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.95)}
+.viewer.open{display:flex}
+.viewer img{max-width:88vw;max-height:85vh;object-fit:contain}
+.viewer button{position:fixed;z-index:1000000;border:0;background:transparent;color:white;font-size:30px;padding:10px;cursor:pointer}
+#close{top:20px;right:25px}
+#gallery-prev{left:20px;top:50%;transform:translateY(-50%)}
+#gallery-next{right:20px;top:50%;transform:translateY(-50%)}
+#gallery-counter{position:absolute;bottom:20px;color:white;font-size:13px}
+</style>
+</head>
+<body>
+<header class="bar"><strong>DOMAGOJ / SNEAKER ARCHIVE</strong><div class="header-actions"><label for="choose">Collection</label><select id="choose" aria-label="Choose sneaker"></select><a href="./index.html">← Back to Portfolio</a></div></header>
+<div id="status" role="status" hidden>Loading sneaker collection…</div>
+<main class="stage"><div id="book" class="book"></div></main>
+<footer class="controls"><button id="prev" disabled>← Previous</button><span id="counter">01 / 10</span><button id="next" disabled>Next →</button></footer>
+<div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-label="Sneaker gallery">
+ <button id="close" aria-label="Close gallery">✕</button>
+ <button id="gallery-prev" aria-label="Previous photo">❮</button>
+ <img id="full" alt="Sneaker photo">
+ <button id="gallery-next" aria-label="Next photo">❯</button>
+ <div id="gallery-counter"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+<script>
+(async()=>{
+const status=document.getElementById('status'),book=document.getElementById('book');
+let galleryImages=[],galleryIndex=0,touchStartX=0;
+const viewer=document.getElementById('viewer'),fullImage=document.getElementById('full');
+function showSneakerPhoto(){fullImage.src=galleryImages[galleryIndex];document.getElementById('gallery-counter').textContent=`${galleryIndex+1} / ${galleryImages.length}`}
+function openSneakerGallery(images,index){galleryImages=images;galleryIndex=index;showSneakerPhoto();viewer.classList.add('open')}
+function changeSneakerPhoto(direction){if(!galleryImages.length)return;galleryIndex=(galleryIndex+direction+galleryImages.length)%galleryImages.length;showSneakerPhoto()}
+function closeSneakerGallery(){viewer.classList.remove('open')}
+['pointerdown','pointerup','mousedown','mouseup','click'].forEach(type=>viewer.addEventListener(type,event=>event.stopPropagation()));
+document.getElementById('close').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();closeSneakerGallery()});
+document.getElementById('gallery-prev').onclick=()=>changeSneakerPhoto(-1);
+document.getElementById('gallery-next').onclick=()=>changeSneakerPhoto(1);
+document.addEventListener('keydown',event=>{if(!viewer.classList.contains('open'))return;if(event.key==='Escape')closeSneakerGallery();if(event.key==='ArrowLeft')changeSneakerPhoto(-1);if(event.key==='ArrowRight')changeSneakerPhoto(1)});
+viewer.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX},{passive:true});
+viewer.addEventListener('touchend',event=>{const difference=event.changedTouches[0].screenX-touchStartX;if(Math.abs(difference)>50)changeSneakerPhoto(difference<0?1:-1)},{passive:true});
+try{
+ if(!window.St?.PageFlip)throw Error('StPageFlip library did not load. Check your connection.');
+ const html=await(await fetch('./shoes-mobile.html',{cache:'no-store'})).text();
+ const match=html.match(/const\s+sneakers\s*=\s*(\[[\s\S]*?\])\s*;\s*const\s+\$/);
+ if(!match)throw Error('Could not read sneaker data from shoes-mobile.html.');
+ const sneakers=Function('return ('+match[1]+')')();
+ if(!Array.isArray(sneakers)||!sneakers.length)throw Error('Sneaker data is empty.');
+ const safe=t=>String(t??'');
+ function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=safe(text);return e}
+ const offsets=[[-4,-6],[0,-12],[8,-14],[8,-12],[8,-12],[8,-18],[8,-18],[8,-8],[8,-8],[8,-18]];
+ const shoeScales=[1,1,1,1,1,2,2,1,1,2];
+ sneakers.forEach((s,i)=>{
+  const left=node('section','page leftpage'),li=node('div','inner');
+  li.append(node('div','kicker',`Personal collection / Issue ${String(i+1).padStart(3,'0')}`),node('h1','',s.brand),node('div','model',s.model));
+  const details=node('div','details');s.details.forEach(t=>details.append(node('div','',t)));li.append(details,node('h2','','THE STORY'));
+  s.story.forEach(t=>li.append(node('p','',t)));
+  const specs=node('details',''),summary=node('summary','','TECHNICAL SPECIFICATIONS'),table=node('table','');
+  s.specs.forEach(([a,b])=>{const tr=node('tr','');tr.append(node('td','',a),node('td','',b));table.append(tr)});
+  specs.append(summary,table);li.append(specs);left.append(li);
+  const right=node('section','page rightpage'),ri=node('div','inner'),hero=node('img','hero');hero.src=s.image;hero.alt=s.alt;
+  const [dx,dy]=offsets[i]||[0,0];hero.style.setProperty('--shoe-dx',dx+'px');hero.style.setProperty('--shoe-dy',dy+'px');hero.style.setProperty('--shoe-scale',shoeScales[i]);ri.append(hero);
+  const thumbs=node('div','thumbs');s.gallery.forEach((src,j)=>{const b=node('button','');b.type='button';b.setAttribute('aria-label',`Open photo ${j+1}`);const img=node('img','');img.src=src;img.alt='';b.append(img);b.addEventListener('click',event=>{event.stopPropagation();openSneakerGallery(s.gallery,j)});thumbs.append(b)});
+  ri.append(thumbs,node('div','number',String(i+1).padStart(3,'0')));right.append(ri);book.append(left,right);
+  const opt=node('option','',`${String(i+1).padStart(2,'0')} / ${s.model}`);opt.value=i;document.getElementById('choose').append(opt);
+ });
+ // Base dimensions are for ONE page. The 2-page spread retains its aspect ratio.
+ const flip=new St.PageFlip(book,{width:650,height:750,size:'stretch',minWidth:150,maxWidth:1800,minHeight:200,maxHeight:1600,showCover:false,usePortrait:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.3,mobileScrollSupport:false,disableFlipByClick:true,showPageCorners:false,useMouseEvents:true});
+ flip.loadFromHTML(book.querySelectorAll('.page'));
+ window.sneakerBook=flip;
+ const prev=document.getElementById('prev'),next=document.getElementById('next'),choose=document.getElementById('choose'),counter=document.getElementById('counter');
+ function sync(){const n=Math.min(sneakers.length-1,Math.floor(flip.getCurrentPageIndex()/2));prev.disabled=n===0;next.disabled=n===sneakers.length-1;choose.value=String(n);counter.textContent=`${String(n+1).padStart(2,'0')} / ${String(sneakers.length).padStart(2,'0')}`}
+ prev.onclick=()=>{flip.getSettings().disableFlipByClick=false;flip.flipPrev();flip.getSettings().disableFlipByClick=true};
+ next.onclick=()=>{flip.getSettings().disableFlipByClick=false;flip.flipNext();flip.getSettings().disableFlipByClick=true};
+ choose.onchange=()=>{flip.getSettings().disableFlipByClick=false;flip.flip(Number(choose.value)*2);flip.getSettings().disableFlipByClick=true};
+ flip.on('flip',sync);sync();status.textContent='Sneaker Archive ready.';
+}catch(e){status.textContent='Unable to load test: '+e.message;status.hidden=false;console.error(e)}
+})();
+</script>
+</body>
+</html>
