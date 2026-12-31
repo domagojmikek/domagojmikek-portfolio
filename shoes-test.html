@@ -139,7 +139,13 @@ next.onclick = () => {
     flip.flipNext();
     flip.getSettings().disableFlipByClick = true;
 };
- choose.onchange=()=>flip.flip(Number(choose.value)*2);
+ choose.onchange = () => {
+    flip.getSettings().disableFlipByClick = false;
+
+    flip.flip(Number(choose.value) * 2);
+
+    flip.getSettings().disableFlipByClick = true;
+};
  flip.on('flip',sync);sync();status.textContent='Test version: the original shoes.html is unchanged.';
 }catch(e){status.textContent='Unable to load test: '+e.message;console.error(e)}
  document.getElementById('close').onclick=()=>document.getElementById('viewer').classList.remove('open');
