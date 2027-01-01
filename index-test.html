@@ -249,6 +249,32 @@ clip-path: polygon(
     }
 
 }
+    /* MOBILE CV LINK */
+
+@media (max-width: 800px) and (orientation: portrait) {
+
+    .cv-link {
+        display: block;
+        width: fit-content;
+        padding: 3px 5px;
+        margin-left: -5px;
+
+        border-radius: 3px;
+        cursor: pointer;
+
+        transition:
+            background 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+
+    .cv-link:hover,
+    .cv-link:focus-visible,
+    .cv-link:active {
+        background: rgba(255,255,255,0.25);
+        box-shadow: 0 0 12px rgba(255,255,255,0.55);
+        text-decoration: none;
+    }
+}
 </style>
 </head>
 <body>
@@ -277,7 +303,17 @@ clip-path: polygon(
   <div class="spread">
    <div class="paper-note">
     <img src="./images/cjeduljica.png" alt="">
-    <div class="note-text"><div>DOMAGOJ MIKEK</div><a href="#" id="contact-link">CONTACT ↗</a></div>
+    <div class="note-text">
+    <a href="./Domagoj_Mikek_CV.pdf"
+       class="cv-link"
+       target="_blank"
+       rel="noopener"
+       aria-label="Otvori životopis Domagoja Mikeka">
+       DOMAGOJ MIKEK
+    </a>
+
+    <a href="#" id="contact-link">CONTACT ↗</a>
+</div>
    </div>
    <img class="covers" src="./images/Outdoor Journal and Sneaker Archive Covers.png" alt="Naslovnice časopisa Outdoor Journal i Sneaker Archive">
    <button class="mag outdoor" type="button" aria-label="Otvori Outdoor Journal"></button>
