@@ -283,11 +283,47 @@ clip-path: polygon(
     align-items: flex-start;
     gap: 0;
 }
+    /* CV ON MOBILE TABLE */
+
+.mobile-table-cv {
+    display: none;
+}
+
+@media (max-width: 800px) and (orientation: portrait) {
+
+    .mobile-table-cv {
+        display: block;
+        position: absolute;
+
+        left: 21%;
+        top: 11%;
+
+        width: 32%;
+        height: 18%;
+
+        z-index: 5;
+        cursor: pointer;
+
+        background: transparent;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-table-cv:active {
+        background: rgba(255,255,255,0.12);
+    }
+}
+
 </style>
 </head>
 <body>
 <main class="scene" aria-label="Odaberi časopis">
  <div class="table-scene">
+     <!-- CLICKABLE CV ON MOBILE TABLE -->
+<a href="./Domagoj_Mikek_CV.pdf"
+   class="mobile-table-cv"
+   target="_blank"
+   rel="noopener"
+   aria-label="Otvori životopis Domagoja Mikeka"></a>
 
      <!-- INTERACTIVE LANGUAGE TRAY -->
 
