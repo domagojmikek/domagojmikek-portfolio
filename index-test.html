@@ -157,40 +157,33 @@ clip-path: polygon(
 .tea-image:not(.croatian) {
     width: 54.75%;
 }
-    /* MOBILE EDITORIAL LAYOUT */
+/* MOBILE EDITORIAL LAYOUT */
 
 @media (max-width: 800px) and (orientation: portrait) {
-
-    html,
-    body {
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-    }
 
     .scene {
         width: 100vw;
         height: 100dvh;
         overflow: hidden;
+        background: #e8dfd3;
     }
 
-    /* GLASS TABLE */
+    /* VERTICAL GLASS TABLE */
 
     .table-scene {
         position: absolute;
-
         width: 100%;
         height: 100%;
-
         aspect-ratio: auto;
 
         left: 0;
         top: 0;
-
         transform: none;
 
+        background-image: url("./images/Sunlit Glass Table on Cream Carpet.png");
         background-size: cover;
-        background-position: 35% center;
+        background-position: center;
+        background-repeat: no-repeat;
     }
 
     /* TWO MAGAZINES */
@@ -198,10 +191,11 @@ clip-path: polygon(
     .spread {
         position: absolute;
 
-        width: min(96vw, 65dvh);
+        width: min(90%, 55dvh);
+        aspect-ratio: 1536 / 1024;
 
         left: 50%;
-        top: 24%;
+        top: 20%;
 
         transform: translateX(-50%);
     }
@@ -209,16 +203,16 @@ clip-path: polygon(
     /* PAPER NOTE */
 
     .paper-note {
-        top: -24%;
+        top: -23%;
         right: -2%;
-        width: 31%;
+        width: 34%;
     }
 
     .note-text {
         top: 23%;
         left: 24%;
 
-        font-size: clamp(7px, 1.8vw, 11px);
+        font-size: clamp(7px, 1.7vw, 10px);
         line-height: 1.5;
     }
 
@@ -227,25 +221,21 @@ clip-path: polygon(
     .language-tray {
         position: absolute;
 
-        left: 12%;
-        top: 67%;
+        width: min(45%, 27dvh);
+        left: 50%;
+        top: 65%;
 
-        width: min(48vw, 30dvh);
-
-        transform: none;
+        transform: translateX(-50%);
     }
 
     .language-tray:hover {
-        transform: none;
+        transform: translateX(-50%);
+        filter: brightness(1.08);
     }
 
-    /* TEA */
-
-    .tea-image {
-        right: 5%;
-        bottom: 3%;
+    .language-tray:active {
+        filter: brightness(1.12);
     }
-
 }
 </style>
 </head>
