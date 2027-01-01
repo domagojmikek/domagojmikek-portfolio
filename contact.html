@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Contact | Domagoj Mikek</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #d9d1c3;
+}
+
+/* FULL SCREEN SCENE */
+
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* PROPORTIONAL TABLE */
+
+.table-scene {
+    position: absolute;
+
+    width: max(100vw, 150vh);
+    aspect-ratio: 1536 / 1024;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background:
+        url("./images/Sunlit Glass Table on Cream Carpet1.png")
+        center / 100% 100% no-repeat;
+}
+
+/* CONTACT BOOK */
+
+.contact-book {
+    position: absolute;
+
+    width: 64%;
+    height: auto;
+
+    right: 5%;
+    top: 29%;
+
+    z-index: 2;
+
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.25));
+}
+
+/* PLANT */
+
+.plant {
+    position: absolute;
+
+    width: 37%;
+    height: auto;
+
+    left: 0%;
+    top: 5%;
+
+    z-index: 5;
+
+    filter: drop-shadow(0 10px 12px rgba(0,0,0,0.18));
+}
+
+/* BARCODE */
+
+.barcode {
+    position: absolute;
+
+    width: 15%;
+    height: auto;
+
+    right: 8%;
+    top: 32%;
+
+    z-index: 4;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) and (orientation: portrait) {
+
+    .table-scene {
+        width: 100%;
+        height: 100%;
+
+        aspect-ratio: auto;
+
+        left: 0;
+        top: 0;
+
+        transform: none;
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .contact-book {
+        width: 90%;
+        right: 5%;
+        top: 35%;
+    }
+
+    .plant {
+        width: 55%;
+        left: -5%;
+        top: 12%;
+    }
+
+    .barcode {
+        width: 20%;
+        right: 9%;
+        top: 37%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="scene">
+
+    <div class="table-scene">
+
+        <!-- CONTACT BOOK -->
+        <img
+            class="contact-book"
+            src="./images/kontakt.png"
+            alt="Contact book">
+
+        <!-- PLANT -->
+        <img
+            class="plant"
+            src="./images/biljka.png"
+            alt="Decorative plant">
+
+        <!-- BARCODE -->
+        <img
+            class="barcode"
+            src="./images/barcode.png"
+            alt="Barcode">
+
+    </div>
+
+</main>
+
+</body>
+</html>
