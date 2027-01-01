@@ -157,6 +157,96 @@ clip-path: polygon(
 .tea-image:not(.croatian) {
     width: 54.75%;
 }
+    /* MOBILE EDITORIAL LAYOUT */
+
+@media (max-width: 800px) and (orientation: portrait) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .scene {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    /* GLASS TABLE */
+
+    .table-scene {
+        position: absolute;
+
+        width: 100%;
+        height: 100%;
+
+        aspect-ratio: auto;
+
+        left: 0;
+        top: 0;
+
+        transform: none;
+
+        background-size: cover;
+        background-position: 35% center;
+    }
+
+    /* TWO MAGAZINES */
+
+    .spread {
+        position: absolute;
+
+        width: min(96vw, 65dvh);
+
+        left: 50%;
+        top: 24%;
+
+        transform: translateX(-50%);
+    }
+
+    /* PAPER NOTE */
+
+    .paper-note {
+        top: -24%;
+        right: -2%;
+        width: 31%;
+    }
+
+    .note-text {
+        top: 23%;
+        left: 24%;
+
+        font-size: clamp(7px, 1.8vw, 11px);
+        line-height: 1.5;
+    }
+
+    /* LANGUAGE TRAY */
+
+    .language-tray {
+        position: absolute;
+
+        left: 12%;
+        top: 67%;
+
+        width: min(48vw, 30dvh);
+
+        transform: none;
+    }
+
+    .language-tray:hover {
+        transform: none;
+    }
+
+    /* TEA */
+
+    .tea-image {
+        right: 5%;
+        bottom: 3%;
+    }
+
+}
 </style>
 </head>
 <body>
