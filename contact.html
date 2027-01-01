@@ -54,7 +54,7 @@ body {
 .contact-book {
     position: absolute;
 
-    width: 64%;
+    width: 73.6%;
     height: auto;
 
     right: 5%;
@@ -101,20 +101,40 @@ body {
 @media (max-width: 800px) and (orientation: portrait) {
 
     .table-scene {
-        width: 100%;
-        height: 100%;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
 
-        aspect-ratio: auto;
+    left: 0;
+    top: 0;
+    transform: none;
 
-        left: 0;
-        top: 0;
+    background-image: none;
+}
 
-        transform: none;
+/* ROTATED TABLE BACKGROUND ONLY */
 
-        background-size: cover;
-        background-position: center;
-    }
+.table-scene::before {
+    content: "";
+    position: absolute;
 
+    width: 100dvh;
+    height: 100vw;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%) rotate(90deg);
+
+    background-image: url("./images/Sunlit Glass Table on Cream Carpet1.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+    pointer-events: none;
+}
     .contact-book {
         width: 90%;
         right: 5%;
