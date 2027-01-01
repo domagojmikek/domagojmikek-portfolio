@@ -109,7 +109,7 @@ clip-path: polygon(
     left: 7%;
     top: 59%;
 
-    width: 28%;
+    width: 23.8%;
     aspect-ratio: 1.5;
 
     padding: 0;
@@ -122,8 +122,15 @@ clip-path: polygon(
     transition: transform 0.3s ease;
 }
 
+/* TRAY HOVER EFFECT */
+
 .language-tray:hover {
-    transform: translateY(-5px);
+    transform: none;
+    filter: brightness(1.08);
+}
+
+.language-tray:active {
+    filter: brightness(1.12);
 }
 
 .tray-image {
@@ -148,7 +155,7 @@ clip-path: polygon(
     /* CROATIAN TEA SIZE */
 
 .tea-image.croatian {
-    width* 21.25%;
+    width* 18.06%;
 }
 </style>
 </head>
