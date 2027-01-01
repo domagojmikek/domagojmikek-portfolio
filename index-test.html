@@ -234,11 +234,50 @@ clip-path: polygon(
         filter: brightness(1.12);
     }
 }
+    /* AMARILIS - HIDDEN ON DESKTOP */
+
+.mobile-amarilis {
+    display: none;
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 800px) and (orientation: portrait) {
+
+    /* LOWER MAGAZINES AND PAPER NOTE */
+
+    .spread {
+        top: 27%;
+    }
+
+    /* AMARILIS ON THE TABLE */
+
+    .mobile-amarilis {
+        display: block;
+        position: absolute;
+
+        width: 28%;
+        height: auto;
+
+        top: 6%;
+        left: 7%;
+
+        z-index: 2;
+        pointer-events: none;
+
+        filter: drop-shadow(3px 5px 6px rgba(0,0,0,0.2));
+    }
+}
 </style>
 </head>
 <body>
 <main class="scene" aria-label="Odaberi časopis">
  <div class="table-scene">
+     <!-- AMARILIS - MOBILE ONLY -->
+<img
+    class="mobile-amarilis"
+    src="./images/amarilis.png"
+    alt="Crveni amarilis">
      <!-- INTERACTIVE LANGUAGE TRAY -->
 
 <button class="language-tray" id="languageTray"
