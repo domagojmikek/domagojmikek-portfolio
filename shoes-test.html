@@ -111,7 +111,7 @@ try{
   const opt=node('option','',`${String(i+1).padStart(2,'0')} / ${s.model}`);opt.value=i;document.getElementById('choose').append(opt);
  });
  // Base dimensions are for ONE page. The 2-page spread retains its aspect ratio.
- const flip=new St.PageFlip(book,{width:900,height:800,size:'stretch',minWidth:150,maxWidth:1800,minHeight:200,maxHeight:1600,showCover:false,usePortrait:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.3,mobileScrollSupport:false,disableFlipByClick:true,showPageCorners:false,useMouseEvents:true});
+ const flip=new St.PageFlip(book,{width:1029,height:800,size:'stretch',minWidth:150,maxWidth:1800,minHeight:200,maxHeight:1600,showCover:false,usePortrait:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.3,mobileScrollSupport:false,disableFlipByClick:true,showPageCorners:false,useMouseEvents:true});
  flip.loadFromHTML(book.querySelectorAll('.page'));
  window.sneakerBook=flip;
  const prev=document.getElementById('prev'),next=document.getElementById('next'),choose=document.getElementById('choose'),counter=document.getElementById('counter');
